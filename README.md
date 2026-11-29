@@ -104,3 +104,16 @@ The projection is now off by default and kept behind
 `causal_hsp.py` so the original Phase I bundle can still be replayed. All
 affected cells, batteries and figures were re-run. The report's Appendix
 records what changed.
+
+## Licence
+
+The code is released under the MIT licence (see `LICENSE`). The licence does
+not cover:
+
+- the written work in `paper/`, `final_report/` and `msc26jm/`, which is
+  copyright Joshua Muthu, all rights reserved;
+- the vendored `causalnex/`, `lingam/` and `nts-notears/` trees, which keep
+  their own licences (see the licence file in each);
+- the Imperial College London template, logo and fonts in
+  `Thesis_Presentation/`, which are covered by Imperial's own terms (see
+  `Thesis_Presentation/LICENSE.txt`).
