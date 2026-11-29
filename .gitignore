@@ -54,3 +54,14 @@ paper/main.log
 paper/main.out
 paper/main.run.xml
 paper/main.synctex.gz
+
+# Imperial College London's Beamer template (theme, logos, fonts and demo
+# file). Its licence restricts it to Imperial staff and students, so it is
+# kept locally but not published. Get it from
+# https://github.com/ImperialCollegeLondon/imperial_latex_templates
+Thesis_Presentation/Fonts/
+Thesis_Presentation/Images/
+Thesis_Presentation/LICENSE.txt
+Thesis_Presentation/README.md
+Thesis_Presentation/beamer*Imperial.sty
+Thesis_Presentation/template_presentation.tex

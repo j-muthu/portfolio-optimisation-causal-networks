@@ -114,6 +114,12 @@ not cover:
   copyright Joshua Muthu, all rights reserved;
 - the vendored `causalnex/`, `lingam/` and `nts-notears/` trees, which keep
   their own licences (see the licence file in each);
-- the Imperial College London template, logo and fonts in
-  `Thesis_Presentation/`, which are covered by Imperial's own terms (see
-  `Thesis_Presentation/LICENSE.txt`).
+- the slides in `Thesis_Presentation/`, which are copyright Joshua Muthu, all
+  rights reserved.
+
+The slides use Imperial College London's Beamer template, which is not
+included here because its licence restricts it to Imperial staff and
+students. To compile `Thesis_Presentation/presentation.tex`, copy the theme
+files, `Fonts/` and `Images/` from
+https://github.com/ImperialCollegeLondon/imperial_latex_templates into
+`Thesis_Presentation/`.
