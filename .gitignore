@@ -40,3 +40,17 @@ final_report/main.toc
 final_report/main.lof
 final_report/main.lot
 final_report/main.synctex.gz
+
+# paper: the arXiv version. Track the LaTeX source, figures and generated
+# macros, but not the LaTeX build outputs.
+paper/main.pdf
+paper/main.aux
+paper/main.bbl
+paper/main.bcf
+paper/main.blg
+paper/main.fdb_latexmk
+paper/main.fls
+paper/main.log
+paper/main.out
+paper/main.run.xml
+paper/main.synctex.gz

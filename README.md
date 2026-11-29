@@ -5,6 +5,11 @@ over S&P 100 daily returns plus macro drivers, turns each graph into portfolio
 weights, and backtests monthly rebalances from 2007 to 2024. The report is in
 `final_report/main.tex`.
 
+The paper version, as submitted to arXiv, is in `paper/`. It is a snapshot of
+that submission: `main.tex`, `references.bib`, and the figures and generated
+macros it uses, which match those in `final_report/`. `reproduction.py`
+regenerates and compiles `final_report/`, not `paper/`.
+
 Everything in the report is reproduced by `reproduction.py`. It runs the
 launchers in `scripts/` as subprocesses from the repository root, in order,
 and stops at the first failure. Backtest cells whose
