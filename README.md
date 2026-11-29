@@ -110,8 +110,12 @@ records what changed.
 The code is released under the MIT licence (see `LICENSE`). The licence does
 not cover:
 
-- the written work in `paper/`, `final_report/` and `msc26jm/`, which is
-  copyright Joshua Muthu, all rights reserved;
+- the paper in `paper/`, which is released under the Creative Commons
+  Attribution 4.0 licence (CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/), the same licence as its
+  arXiv version;
+- the thesis report in `final_report/` and `msc26jm/`, which is copyright
+  Joshua Muthu, all rights reserved;
 - the vendored `causalnex/`, `lingam/` and `nts-notears/` trees, which keep
   their own licences (see the licence file in each);
 - the slides in `Thesis_Presentation/`, which are copyright Joshua Muthu, all
