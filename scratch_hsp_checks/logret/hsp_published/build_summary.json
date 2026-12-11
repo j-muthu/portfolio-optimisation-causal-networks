@@ -1,0 +1,15 @@
+{
+  "n_bundles": 212,
+  "n_from_hsp_published": 59,
+  "max_replay_log_nav_net_err": 0.0,
+  "max_replay_log_nav_gross_err": 0.0,
+  "all_index_equal": true,
+  "tickers_read_from_cache_without_full_coverage": [
+    "prices/ABBV",
+    "prices/MA",
+    "prices/META",
+    "prices/PM",
+    "prices/PSX",
+    "prices/TMUS"
+  ]
+}

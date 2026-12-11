@@ -1,0 +1,5 @@
+tag,mode,runtime_s,sharpe,sharpe_stored,vs_stored_max_abs_dw,vs_stored_n_rebalances_dw_gt_0,vs_stored_n_rebalances,d_disc_hits,d_disc_miss,d_ffnn_cache,d_ffnn_memo,d_ffnn_trained,d_corr_memo,vs_off_max_abs_dw,vs_off_n_rebalances_dw_gt_0,vs_off_n_rebalances,n_rebalances_selection_differs_from_off,check_max_abs_B_diff_float32,check_max_abs_B_diff_float64,check_max_nearestPD_iters,check_max_abs_w_diff_nearestPD_vs_nearest_psd,check_n_rebalances_w_differ
+phase_i_v1_varlingam_w252,off,183.5,0.3985707172124468,0.3985707172124468,0.0,0,215,215,0,215,0,0,0,,,,,,,,,
+phase_i_v2_varlingam_w252,off,192.4,0.3985707172124468,0.3985707172124468,0.0,0,215,0,0,0,215,0,0,,,,,,,,,
+phase_i_v1_varlingam_w252,published,173.9,0.3890663703419349,0.3985707172124468,0.03265128684176754,215,215,0,0,0,215,0,0,0.03265128684176754,215.0,215.0,0.0,5.0067901611328125e-06,3.169686735304822e-14,1.0,0.0,0.0
+phase_i_v2_varlingam_w252,published,159.8,0.3890663703419349,0.3985707172124468,0.03265128684176754,215,215,0,0,0,215,0,0,0.03265128684176754,215.0,215.0,0.0,5.0067901611328125e-06,3.169686735304822e-14,1.0,0.0,0.0

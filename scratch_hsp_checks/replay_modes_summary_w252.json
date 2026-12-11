@@ -1,0 +1,60 @@
+{
+  "window": 252,
+  "modes": [
+    "current",
+    "projection_on",
+    "published",
+    "rows_noproj"
+  ],
+  "n_rebalances": 215,
+  "n_rebalances_with_hsp": 215,
+  "n_ffnn_cache_hits": 215,
+  "n_ffnn_calls": 215,
+  "sharpe_stored_bundle": 0.370921164357341,
+  "sharpe": {
+    "current": 0.370921164357341,
+    "projection_on": 0.38779126586534135,
+    "published": 0.3793957607104846,
+    "rows_noproj": 0.38855846137739014
+  },
+  "max_abs_weight_diff_vs_stored": {
+    "current": 0.0,
+    "projection_on": 0.02141753156752609,
+    "published": 0.022777230170744338,
+    "rows_noproj": 0.020864622869628667
+  },
+  "median_over_hsp_dates_maxabs_vs_stored": {
+    "current": 0.0,
+    "projection_on": 0.010102592120378565,
+    "published": 0.010496504178685348,
+    "rows_noproj": 0.010063220344521201
+  },
+  "n_hsp_dates_differ_from_stored_gt_1e-12": {
+    "current": 0,
+    "projection_on": 215,
+    "published": 215,
+    "rows_noproj": 215
+  },
+  "checks": {
+    "published_tree_equals_pdist_tree_all_dates": true,
+    "rows_noproj_tree_equals_pdist_tree_all_dates": true,
+    "rank_nearest_psd_D_counts": {
+      "1": 215
+    },
+    "n_positive_eig_D_counts": {
+      "1": 215
+    },
+    "cluster_warnings_per_mode_all_runs": {
+      "current": 0,
+      "projection_on": 0,
+      "published": 0,
+      "rows_noproj": 860
+    }
+  },
+  "runtime_s": {
+    "current": 400.3351228237152,
+    "projection_on": 12.521117925643921,
+    "published": 13.220591068267822,
+    "rows_noproj": 12.29869270324707
+  }
+}

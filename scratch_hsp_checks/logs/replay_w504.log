@@ -1,0 +1,42 @@
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-01-03: insufficient lookback (have 252 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-02-02: insufficient lookback (have 273 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-03-06: insufficient lookback (have 294 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-04-04: insufficient lookback (have 315 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-05-04: insufficient lookback (have 336 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-06-05: insufficient lookback (have 357 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-07-05: insufficient lookback (have 378 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-08-03: insufficient lookback (have 399 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-09-04: insufficient lookback (have 420 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-10-03: insufficient lookback (have 441 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-11-01: insufficient lookback (have 462 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-12-03: insufficient lookback (have 483 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-01-03: insufficient lookback (have 252 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-02-02: insufficient lookback (have 273 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-03-06: insufficient lookback (have 294 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-04-04: insufficient lookback (have 315 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-05-04: insufficient lookback (have 336 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-06-05: insufficient lookback (have 357 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-07-05: insufficient lookback (have 378 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-08-03: insufficient lookback (have 399 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-09-04: insufficient lookback (have 420 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-10-03: insufficient lookback (have 441 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-11-01: insufficient lookback (have 462 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-12-03: insufficient lookback (have 483 days, need 504) — using equal-weight
+{
+  "window": 504,
+  "n_rebalances": 215,
+  "n_rebalances_with_hsp": 203,
+  "n_ffnn_cache_hits": 203,
+  "n_ffnn_calls": 203,
+  "max_abs_weight_diff_OFF_vs_stored": 0.0,
+  "max_abs_weight_diff_ON_vs_stored": 0.021955919332793346,
+  "median_over_dates_ON_vs_stored": 0.010043584548411259,
+  "n_dates_ON_differs_gt_1e-12": 203,
+  "n_dates_OFF_differs_gt_1e-12": 0,
+  "sharpe_stored_bundle": 0.37042818343766976,
+  "sharpe_replay_OFF": 0.37042818343766976,
+  "sharpe_replay_ON": 0.3768542250808984,
+  "runtime_s_off": 440.9175841808319,
+  "runtime_s_on": 8.663873195648193
+}
+.venv/bin/python -W ignore scratch_hsp_checks/replay_v0.py --window 504  432.10s user 4.84s system 96% cpu 7:33.42 total

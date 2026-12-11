@@ -1,0 +1,3 @@
+seed,mode,runtime_s,sharpe,d_ffnn_trained,sharpe_stored,vs_stored_max_abs_dw,vs_stored_n_rebalances_dw_gt_0,vs_stored_n_rebalances
+1,off,88.0,0.39205646829390584,215,0.39205646829390584,0.0,0,215
+1,published,39.2,0.3866710956485991,0,0.39205646829390584,0.028620601728219057,215,215

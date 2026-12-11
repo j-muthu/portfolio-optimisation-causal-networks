@@ -1,0 +1,29 @@
+saved -> /Users/joshmuthu/thesis/scratch_hsp_checks/logret/gen_log/oos_stats.tex
+=== OOS levels (net annualised Sharpe, 2025-01..2026-07) ===
+window      189   252   378   504
+allocator                        
+CORR      0.826 0.859 0.900 0.850
+D0        0.934 0.930 0.891 0.950
+D0df      1.059 0.981 0.991 0.987
+D0s       0.927 0.919 0.877 0.878
+D1        0.969 0.980 0.996 0.986
+D2        0.942 0.889 0.910 0.947
+D2s       0.936 0.943 0.970 1.060
+
+=== OOS contrasts (point estimate, bootstrap SE; no p-values, as pre-registered) ===
+window                 189    252    378    504
+contrast                                       
+D2s-D0              +0.002 +0.013 +0.079 +0.111
+orientation (D1-D0) +0.035 +0.050 +0.105 +0.036
+residual (D1-D0df)  -0.090 -0.001 +0.005 -0.002
+skeleton (D0-CORR)  +0.107 +0.071 -0.009 +0.100
+total (D1-CORR)     +0.142 +0.122 +0.096 +0.136
+window                189   252   378   504
+contrast                                   
+D2s-D0              0.105 0.107 0.106 0.087
+orientation (D1-D0) 0.078 0.086 0.061 0.065
+residual (D1-D0df)  0.138 0.116 0.110 0.107
+skeleton (D0-CORR)  0.076 0.072 0.066 0.056
+total (D1-CORR)     0.122 0.122 0.077 0.075
+
+saved -> /Users/joshmuthu/thesis/scratch_hsp_checks/logret/results_log/oos_slice.csv and oos_contrasts.csv

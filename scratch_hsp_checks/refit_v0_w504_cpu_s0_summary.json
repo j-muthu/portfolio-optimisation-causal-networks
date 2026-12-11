@@ -1,0 +1,16 @@
+{
+  "window": 504,
+  "device": "cpu",
+  "seed": 0,
+  "torch": "2.12.0",
+  "n_windows_refit": 203,
+  "n_windows_with_cache_entry": 203,
+  "n_windows_S_bit_identical_to_cache": 0,
+  "max_abs_dS_vs_cache": 1.6801059246063232e-06,
+  "n_windows_arch_differs_from_cache": 0,
+  "max_abs_weight_diff_vs_stored": 0.0,
+  "n_rebalances_weights_differ_gt_1e-12": 0,
+  "sharpe_stored": 0.37042818343766976,
+  "sharpe_refit": 0.37042818343766976,
+  "runtime_s": 415.50077271461487
+}

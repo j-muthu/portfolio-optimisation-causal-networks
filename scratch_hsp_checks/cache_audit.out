@@ -1,0 +1,3 @@
+252 entries 215 exist 215 has_S 215 has_state_dict 215 tensor locations {'mps': 215} mtime 2026-06-15 09:54:26.051156 -> 2026-06-15 10:01:27.481554
+504 entries 203 exist 203 has_S 203 has_state_dict 203 tensor locations {'mps': 203} mtime 2026-06-15 09:54:26.137947 -> 2026-06-15 10:01:24.034369
+total .pt files in cache/ffnn: 3272

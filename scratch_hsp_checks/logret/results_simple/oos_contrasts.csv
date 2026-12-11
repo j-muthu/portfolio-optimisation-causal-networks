@@ -1,0 +1,21 @@
+contrast,window,delta_sharpe,se_bootstrap
+skeleton (D0-CORR),189,0.1017,0.0771
+orientation (D1-D0),189,0.0267,0.0781
+total (D1-CORR),189,0.1284,0.1218
+D2s-D0,189,-0.0038,0.1046
+residual (D1-D0df),189,-0.0854,0.137
+skeleton (D0-CORR),252,0.0676,0.0727
+orientation (D1-D0),252,0.0459,0.0854
+total (D1-CORR),252,0.1135,0.1217
+D2s-D0,252,0.0133,0.1068
+residual (D1-D0df),252,0.0093,0.1154
+skeleton (D0-CORR),378,-0.0141,0.0663
+orientation (D1-D0),378,0.1003,0.0606
+total (D1-CORR),378,0.0862,0.078
+D2s-D0,378,0.0792,0.1059
+residual (D1-D0df),378,0.0089,0.1085
+skeleton (D0-CORR),504,0.0965,0.0557
+orientation (D1-D0),504,0.0337,0.0648
+total (D1-CORR),504,0.1302,0.0759
+D2s-D0,504,0.1107,0.0858
+residual (D1-D0df),504,0.0043,0.1084

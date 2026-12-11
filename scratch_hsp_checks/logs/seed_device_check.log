@@ -1,0 +1,78 @@
+/Users/joshmuthu/thesis/.venv/lib/python3.13/site-packages/pandas/core/arraylike.py:402: RuntimeWarning: invalid value encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+fit device=cpu seed=0 rep=a: arch={'depth': 2, 'width': 64} val_rmse=1.058825 time=0.4s
+fit device=cpu seed=0 rep=b: arch={'depth': 2, 'width': 64} val_rmse=1.058825 time=0.0s
+fit device=cpu seed=1 rep=a: arch={'depth': 2, 'width': 32} val_rmse=1.060225 time=0.0s
+fit device=mps seed=0 rep=a: arch={'depth': 2, 'width': 64} val_rmse=1.058825 time=1.8s
+fit device=mps seed=0 rep=b: arch={'depth': 2, 'width': 64} val_rmse=1.058825 time=0.2s
+fit device=mps seed=1 rep=a: arch={'depth': 2, 'width': 32} val_rmse=1.060225 time=0.4s
+{
+  "rebalance_date": "2015-12-04",
+  "selected": [
+    "efa_logret",
+    "eem_logret",
+    "ewu_logret",
+    "ewj_logret",
+    "ewg_logret",
+    "jpyusd_logret",
+    "dgs10_diff",
+    "t10y3m_diff",
+    "dgs30_diff",
+    "dgs5_diff",
+    "vix",
+    "t10y2y_diff",
+    "dgs2_diff",
+    "copper_logret",
+    "wti_logret",
+    "brent_logret",
+    "eurusd_logret"
+  ],
+  "torch": "2.12.0",
+  "best_device_here": "mps",
+  "torch_threads": 4,
+  "cache_key": "ffa44a7f8f89c17e",
+  "cache_hit": true,
+  "cached_arch": {
+    "depth": 2,
+    "width": 64
+  },
+  "cached_val_rmse": 1.0588254928588867,
+  "cached_has_state_dict": true,
+  "cached_state_dict_storage_locations": {
+    "mps": 6
+  },
+  "comparisons": {
+    "cpu_seed0_vs_cpu_seed0": 0.0,
+    "cpu_seed0_vs_cpu_seed1": 0.054444242268800735,
+    "cpu_seed0_vs_seed1_relative_to_max|S|": 1.2151621580123901,
+    "max|S|_cpu_seed0": 0.03470994159579277,
+    "arch_cpu_seed0": {
+      "depth": 2,
+      "width": 64
+    },
+    "arch_cpu_seed1": {
+      "depth": 2,
+      "width": 32
+    },
+    "mps_seed0_vs_mps_seed0": 0.0,
+    "mps_seed0_vs_cpu_seed0": 2.1886080503463745e-07,
+    "mps_seed0_vs_mps_seed1": 0.05444423854351044,
+    "arch_mps_seed0_a": {
+      "depth": 2,
+      "width": 64
+    },
+    "arch_mps_seed0_b": {
+      "depth": 2,
+      "width": 64
+    },
+    "val_rmse_mps_seed0_a": 1.0588254928588867,
+    "val_rmse_mps_seed0_b": 1.0588254928588867,
+    "cached_vs_cpu_seed0_a": 2.1886080503463745e-07,
+    "cached_vs_cpu_seed0_b": 2.1886080503463745e-07,
+    "cached_vs_cpu_seed1_a": 0.05444423854351044,
+    "cached_vs_mps_seed0_a": 0.0,
+    "cached_vs_mps_seed0_b": 0.0,
+    "cached_vs_mps_seed1_a": 0.05444423854351044
+  }
+}
+.venv/bin/python scratch_hsp_checks/seed_device_check.py  4.76s user 0.55s system 69% cpu 7.638 total

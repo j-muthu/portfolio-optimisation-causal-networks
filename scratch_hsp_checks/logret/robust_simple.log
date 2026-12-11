@@ -1,0 +1,235 @@
+
+=== PSR / DSR by configuration ===
+              config  sharpe_ann  psr_vs_zero  psr_vs_baseline    dsr  n_trials in_mcs90
+          HERCC_w189      0.7374       0.9991           0.7265 0.9963       146         
+          HERCC_w252      0.6961       0.9983           0.6658 0.9939       146         
+        VARL-D3_w378      0.6581       0.9972           0.6054 0.9903       146         
+        VARL-D3_w189      0.6575       0.9972           0.6044 0.9902       146         
+       CORR-HRP_w252      0.6543       0.9971           0.5994 0.9900       146     True
+ DYNO-D3_w252_tau0.1      0.6543       0.9971           0.5992 0.9899       146         
+        DYNO-D3_w378      0.6539       0.9970           0.5987 0.9899       146         
+        VARL-D3_w252      0.6522       0.9970           0.5958 0.9897       146         
+DYNO-D3_w252_tau0.05      0.6498       0.9969           0.5920 0.9894       146         
+        VARL-D4_w378      0.6490       0.9969           0.5908 0.9893       146         
+      DYNO-D0df_w378      0.6487       0.9968           0.5901 0.9893       146         
+        DYNO-D3_w189      0.6486       0.9969           0.5901 0.9893       146         
+        DYNO-D3_w252      0.6471       0.9968           0.5876 0.9891       146         
+DYNO-D3_w252_tau0.01      0.6471       0.9968           0.5876 0.9891       146         
+       DYNO-D2s_w378      0.6462       0.9967           0.5861 0.9889       146         
+          HERCC_w504      0.6458       0.9968           0.5856 0.9891       146         
+        VARL-D4_w252      0.6454       0.9967           0.5849 0.9889       146         
+        DYNO-D3_w504      0.6421       0.9966           0.5794 0.9884       146         
+             EW_w252      0.6416       0.9966           0.5786 0.9884       146         
+             EW_w189      0.6413       0.9966           0.5781 0.9884       146         
+       DYNO-D0s_w378      0.6409       0.9965           0.5774 0.9883       146         
+        DYNO-D1_w378      0.6395       0.9964           0.5751 0.9881       146         
+       CORR-HRP_w378      0.6393       0.9965           0.5747 0.9881       146         
+             EW_w378      0.6383       0.9964           0.5731 0.9880       146         
+        DYNO-D2_w378      0.6380       0.9964           0.5726 0.9879       146         
+        VARL-D3_w504      0.6379       0.9964           0.5724 0.9879       146         
+        VARL-D1_w378      0.6368       0.9963           0.5706 0.9878       146         
+      DYNO-D0pc_w252      0.6367       0.9964           0.5705 0.9878       146         
+       CORR-HRP_w189      0.6366       0.9964           0.5703 0.9878       146         
+        DYNO-D0_w378      0.6347       0.9962           0.5671 0.9875       146         
+      DYNO-D0df_w252      0.6345       0.9962           0.5668 0.9875       146         
+        DYNO-D4_w378      0.6329       0.9961           0.5642 0.9872       146         
+             EW_w504      0.6329       0.9962           0.5641 0.9873       146         
+        DYNO-D4_w189      0.6323       0.9961           0.5632 0.9872       146         
+      DYNO-D0df_w189      0.6317       0.9961           0.5622 0.9871       146         
+          HERCC_w378      0.6316       0.9961           0.5621 0.9871       146         
+DYNO-D2_w252_tau0.05      0.6311       0.9961           0.5612 0.9870       146         
+        DYNO-D1_w252      0.6310       0.9961           0.5609 0.9870       146     True
+       VARL-D0s_w378      0.6303       0.9960           0.5599 0.9869       146         
+        VARL-D4_w504      0.6295       0.9960           0.5585 0.9867       146         
+      DYNO-D0df_w504      0.6292       0.9960           0.5580 0.9867       146         
+ DYNO-D2_w252_tau0.1      0.6289       0.9960           0.5576 0.9867       146         
+       DYNO-D0s_w504      0.6289       0.9960           0.5575 0.9867       146         
+       DYNO-D2s_w252      0.6277       0.9959           0.5555 0.9865       146     True
+        DYNO-D1_w189      0.6276       0.9959           0.5554 0.9865       146         
+       DYNO-D2s_w504      0.6273       0.9959           0.5548 0.9864       146         
+        DYNO-D2_w252      0.6269       0.9959           0.5542 0.9864       146     True
+DYNO-D2_w252_tau0.01      0.6269       0.9959           0.5542 0.9864       146         
+         V0_w252_k20      0.6266       0.9959           0.5537 0.9864       146         
+      DYNO-D0lw_w252      0.6265       0.9958           0.5535 0.9864       146         
+        VARL-D0_w378      0.6262       0.9958           0.5531 0.9863       146         
+       VARL-D2s_w378      0.6261       0.9958           0.5529 0.9863       146         
+      DYNO-D0pc_w378      0.6261       0.9958           0.5528 0.9863       146         
+        VARL-D2_w378      0.6255       0.9958           0.5518 0.9862       146         
+       DYNO-D2s_w189      0.6253       0.9958           0.5515 0.9862       146         
+        V0prime_w252      0.6249       0.9958           0.5509 0.9861       146     True
+DYNO-D0_w252_tau0.01      0.6249       0.9958           0.5509 0.9861       146         
+        DYNO-D0_w252      0.6249       0.9958           0.5509 0.9861       146         
+       DYNO-D0s_w252      0.6248       0.9958           0.5508 0.9861       146     True
+        DYNO-D4_w252      0.6244       0.9958           0.5501 0.9861       146         
+   V2-VARLiNGAM_w252      0.6243       0.9957           0.5499 0.9861       146         
+   V1-VARLiNGAM_w252      0.6243       0.9957           0.5499 0.9861       146     True
+        DYNO-D1_w504      0.6243       0.9957           0.5498 0.9860       146         
+            IVP_w378      0.6235       0.9957           0.5485 0.9859       146         
+ DYNO-D0_w252_tau0.1      0.6223       0.9956           0.5466 0.9858       146         
+        DYNO-D4_w504      0.6217       0.9956           0.5455 0.9856       146         
+      DYNO-D0lw_w189      0.6215       0.9956           0.5452 0.9856       146         
+        VARL-D0_w252      0.6203       0.9955           0.5432 0.9855       146     True
+        VARL-D4_w189      0.6200       0.9955           0.5428 0.9854       146         
+      DYNO-D0lw_w378      0.6198       0.9955           0.5424 0.9854       146         
+        GRAN-D2_w252      0.6195       0.9955           0.5420 0.9854       146     True
+       VARL-D0s_w252      0.6192       0.9955           0.5413 0.9853       146     True
+         V0_w252_k25      0.6181       0.9954           0.5395 0.9851       146         
+       CORR-HRP_w504      0.6177       0.9954           0.5389 0.9850       146         
+        DYNO-D0_w189      0.6175       0.9954           0.5385 0.9850       146         
+         V0_w504_k25      0.6173       0.9953           0.5381 0.9849       146         
+       VARL-D2s_w189      0.6165       0.9953           0.5368 0.9848       146         
+        DYNO-D2_w504      0.6158       0.9953           0.5357 0.9847       146         
+         V0_w252_k10      0.6155       0.9953           0.5352 0.9847       146         
+        DYNO-D2_w189      0.6149       0.9952           0.5341 0.9846       146         
+         V1_w252_k14      0.6134       0.9951           0.5317 0.9844       146         
+        VARL-D2_w252      0.6129       0.9951           0.5308 0.9843       146     True
+       VARL-D0s_w189      0.6127       0.9951           0.5304 0.9843       146         
+       DYNO-D0s_w189      0.6125       0.9951           0.5301 0.9842       146         
+       VARL-D0s_w504      0.6121       0.9951           0.5296 0.9841       146         
+      DYNO-D0pc_w504      0.6121       0.9951           0.5295 0.9841       146         
+DYNO-D0_w252_tau0.05      0.6120       0.9951           0.5294 0.9841       146         
+         V0_w252_k14      0.6120       0.9951           0.5293 0.9842       146         
+        VARL-D2_w189      0.6114       0.9950           0.5284 0.9840       146         
+            IVP_w189      0.6111       0.9950           0.5279 0.9840       146         
+            IVP_w252      0.6111       0.9950           0.5279 0.9840       146         
+        GRAN-D0_w252      0.6109       0.9950           0.5275 0.9840       146     True
+         V1_w252_k20      0.6101       0.9949           0.5261 0.9838       146         
+        VARL-D1_w252      0.6100       0.9949           0.5260 0.9838       146     True
+       VARL-D2s_w252      0.6094       0.9949           0.5250 0.9837       146     True
+         V1_w252_k25      0.6091       0.9949           0.5244 0.9836       146         
+       VARL-D2s_w504      0.6090       0.9949           0.5242 0.9836       146         
+        V0prime_w504      0.6085       0.9948           0.5235 0.9835       146         
+        DYNO-D0_w504      0.6085       0.9948           0.5235 0.9835       146         
+   V2_w252_a0.6_g0.3      0.6075       0.9948           0.5218 0.9834       146         
+   V2_w252_a0.4_g0.1      0.6075       0.9948           0.5218 0.9834       146         
+   V2_w252_a0.8_g0.3      0.6075       0.9948           0.5218 0.9834       146         
+         V1_w252_k17      0.6075       0.9948           0.5218 0.9834       146         
+   V1-DYNOTEARS_w252      0.6075       0.9948           0.5218 0.9834       146     True
+   V2-DYNOTEARS_w252      0.6075       0.9948           0.5218 0.9834       146         
+   V2_w252_a0.8_g0.5      0.6075       0.9948           0.5218 0.9834       146         
+   V2_w252_a0.8_g0.1      0.6075       0.9948           0.5218 0.9834       146         
+   V2_w252_a0.6_g0.5      0.6075       0.9948           0.5218 0.9834       146         
+   V2_w252_a0.6_g0.1      0.6075       0.9948           0.5218 0.9834       146         
+   V2_w252_a0.4_g0.5      0.6075       0.9948           0.5218 0.9834       146         
+   V2_w252_a0.4_g0.3      0.6075       0.9948           0.5218 0.9834       146         
+        VARL-D2_w504      0.6070       0.9947           0.5209 0.9833       146         
+            IVP_w504      0.6068       0.9947           0.5206 0.9832       146         
+         V0_w504_k10      0.6060       0.9947           0.5193 0.9831       146         
+         V1_w252_k10      0.6054       0.9947           0.5183 0.9831       146         
+             V0_w504      0.6043       0.9946           0.5165 0.9828       146         
+         V0_w504_k17      0.6043       0.9946           0.5165 0.9828       146         
+         V1_w504_k14      0.6043       0.9946           0.5163 0.9828       146         
+         V1_w504_k25      0.6043       0.9946           0.5163 0.9828       146         
+   V2-DYNOTEARS_w504      0.6043       0.9946           0.5163 0.9828       146         
+         V1_w504_k17      0.6043       0.9946           0.5163 0.9828       146         
+   V1-DYNOTEARS_w504      0.6043       0.9946           0.5163 0.9828       146         
+         V1_w504_k20      0.6043       0.9946           0.5163 0.9828       146         
+         V1_w504_k10      0.6025       0.9945           0.5133 0.9825       146         
+         V0_w504_k14      0.6017       0.9944           0.5120 0.9823       146         
+        VARL-D0_w189      0.6015       0.9944           0.5117 0.9823       146         
+        VARL-D1_w504      0.6003       0.9943           0.5096 0.9820       146         
+      DYNO-D0pc_w189      0.5971       0.9941           0.5043 0.9815       146         
+      DYNO-D0lw_w504      0.5965       0.9940           0.5033 0.9813       146         
+         V0_w504_k20      0.5956       0.9940           0.5018 0.9812       146         
+        VARL-D0_w504      0.5952       0.9939           0.5011 0.9811       146         
+         V0_w252_k17      0.5945       0.9939           0.5000 0.9810       146         
+             V0_w252      0.5945       0.9939           0.5000 0.9810       146    False
+   V2-VARLiNGAM_w504      0.5927       0.9937           0.4968 0.9806       146         
+   V1-VARLiNGAM_w504      0.5927       0.9937           0.4968 0.9806       146         
+        GRAN-D3_w252      0.5909       0.9936           0.4940 0.9801       146         
+        VARL-D1_w189      0.5713       0.9920           0.4610 0.9759       146         
+        GRAN-D1_w252      0.5636       0.9912           0.4482 0.9739       146     True
+          HERC1_w504      0.5485       0.9899           0.4228 0.9704       146         
+          HERC1_w378      0.5324       0.9878           0.3965 0.9654       146         
+          HERC0_w378      0.5161       0.9855           0.3699 0.9599       146         
+          HERC0_w504      0.4931       0.9816           0.3338 0.9509       146         
+          HERC1_w189      0.4918       0.9812           0.3320 0.9501       146         
+          HERC1_w252      0.4893       0.9808           0.3281 0.9491       146         
+          HERC0_w252      0.4280       0.9650           0.2404 0.9159       146         
+          HERC0_w189      0.3963       0.9534           0.2004 0.8934       146         
+
+=== SPA/RC (causal vs V0, w252) ===
+{'rc_lower': 0.0021, 'spa_consistent': 0.0021, 'spa_upper': 0.0021, 'engine': 'arch'}
+
+=== SPA/RC (Phase-II D-variants vs V0, w252, PRE-REGISTERED family) ===
+{'rc_lower': 0.0038, 'spa_consistent': 0.0063, 'spa_upper': 0.0063, 'engine': 'arch'}
+
+=== SPA/RC (Phase-II D-variants vs V0, w252, reported family) ===
+{'rc_lower': 0.0256, 'spa_consistent': 0.1052, 'spa_upper': 0.1052, 'engine': 'arch'}
+
+=== SPA/RC (direction-aware vs D0/V0prime, w189, PRE-REGISTERED family) ===
+{'rc_lower': 0.0064, 'spa_consistent': 0.0064, 'spa_upper': 0.0064, 'engine': 'arch'}
+
+=== SPA/RC (direction-aware vs D0/V0prime, w252, PRE-REGISTERED family) ===
+{'rc_lower': 0.0154, 'spa_consistent': 0.0154, 'spa_upper': 0.0154, 'engine': 'arch'}
+
+=== SPA/RC (direction-aware vs D0/V0prime, w378, PRE-REGISTERED family) ===
+{'rc_lower': 0.0183, 'spa_consistent': 0.0183, 'spa_upper': 0.0183, 'engine': 'arch'}
+
+=== SPA/RC (direction-aware vs D0/V0prime, w504, PRE-REGISTERED family) ===
+{'rc_lower': 0.0151, 'spa_consistent': 0.0151, 'spa_upper': 0.0151, 'engine': 'arch'}
+
+=== SPA/RC (direction-aware vs D0/V0prime, w189, reported family) ===
+{'rc_lower': 0.2932, 'spa_consistent': 0.3984, 'spa_upper': 0.3984, 'engine': 'arch'}
+
+=== SPA/RC (direction-aware vs D0/V0prime, w252, reported family) ===
+{'rc_lower': 0.3449, 'spa_consistent': 0.4437, 'spa_upper': 0.4437, 'engine': 'arch'}
+
+=== SPA/RC (direction-aware vs D0/V0prime, w378, reported family) ===
+{'rc_lower': 0.2095, 'spa_consistent': 0.2154, 'spa_upper': 0.2154, 'engine': 'arch'}
+
+=== SPA/RC (direction-aware vs D0/V0prime, w504, reported family) ===
+{'rc_lower': 0.1401, 'spa_consistent': 0.1425, 'spa_upper': 0.1425, 'engine': 'arch'}
+
+=== SPA/RC (causal structure vs CORR-HRP, w189, PRE-REGISTERED family) ===
+{'rc_lower': 0.031, 'spa_consistent': 0.0359, 'spa_upper': 0.0359, 'engine': 'arch'}
+
+=== SPA/RC (causal structure vs CORR-HRP, w252, PRE-REGISTERED family) ===
+{'rc_lower': 0.0803, 'spa_consistent': 0.0822, 'spa_upper': 0.0822, 'engine': 'arch'}
+
+=== SPA/RC (causal structure vs CORR-HRP, w378, PRE-REGISTERED family) ===
+{'rc_lower': 0.0258, 'spa_consistent': 0.0258, 'spa_upper': 0.0258, 'engine': 'arch'}
+
+=== SPA/RC (causal structure vs CORR-HRP, w504, PRE-REGISTERED family) ===
+{'rc_lower': 0.0255, 'spa_consistent': 0.0255, 'spa_upper': 0.0255, 'engine': 'arch'}
+
+=== SPA/RC (causal structure vs CORR-HRP, w189, reported family) ===
+{'rc_lower': 0.5468, 'spa_consistent': 0.665, 'spa_upper': 0.665, 'engine': 'arch'}
+
+=== SPA/RC (causal structure vs CORR-HRP, w252, reported family) ===
+{'rc_lower': 0.5789, 'spa_consistent': 0.8962, 'spa_upper': 0.9005, 'engine': 'arch'}
+
+=== SPA/RC (causal structure vs CORR-HRP, w378, reported family) ===
+{'rc_lower': 0.2729, 'spa_consistent': 0.2823, 'spa_upper': 0.2823, 'engine': 'arch'}
+
+=== SPA/RC (causal structure vs CORR-HRP, w504, reported family) ===
+{'rc_lower': 0.2529, 'spa_consistent': 0.2571, 'spa_upper': 0.2571, 'engine': 'arch'}
+
+=== SPA/RC (causal structure vs CORR-HRP w252, POOLED windows, PRE-REGISTERED family) ===
+{'rc_lower': 0.0799, 'spa_consistent': 0.092, 'spa_upper': 0.092, 'engine': 'arch'}
+
+=== SPA/RC (causal structure vs CORR-HRP w252, POOLED windows, reported family) ===
+{'rc_lower': 0.5214, 'spa_consistent': 0.7058, 'spa_upper': 0.7212, 'engine': 'arch'}
+
+=== SPA/RC (direction-aware vs D0/V0prime w252, POOLED windows, PRE-REGISTERED family) ===
+{'rc_lower': 0.0178, 'spa_consistent': 0.0181, 'spa_upper': 0.0181, 'engine': 'arch'}
+
+=== SPA/RC (direction-aware vs D0/V0prime w252, POOLED windows, reported family) ===
+{'rc_lower': 0.2079, 'spa_consistent': 0.2782, 'spa_upper': 0.2782, 'engine': 'arch'}
+
+=== MCS 90% set (w252 universe, n=17) ===
+['V0prime_w252', 'V1-DYNOTEARS_w252', 'V1-VARLiNGAM_w252', 'CORR-HRP_w252', 'DYNO-D0s_w252', 'DYNO-D1_w252', 'DYNO-D2_w252', 'DYNO-D2s_w252', 'VARL-D0_w252', 'VARL-D0s_w252', 'VARL-D1_w252', 'VARL-D2_w252', 'VARL-D2s_w252', 'GRAN-D0_w252', 'GRAN-D1_w252', 'GRAN-D2_w252']
+
+=== measurement problem (phase_i_v2_w252) ===
+{'reward_mean': -0.0969242072257841, 'reward_std': 1.0564587568053947, 'reward_snr': 0.09174443072332643, 'sharpe_se_window': 0.21821789023599236, 'n_rebalances': 215}
+
+=== precision === full-sample Sharpe SE 0.236 | ΔSharpe SE (D1−CORR) 0.018, MDE80 0.046 | ΔSharpe SE (D2s−D0) 0.015, MDE80 0.038
+
+=== self-check: headline annualised Sharpe ===
+  V0_w252                  0.5945
+  V1-DYNOTEARS_w252        0.6075
+  V1-VARLiNGAM_w252        0.6243
+  V0prime_w252             0.6249
+
+saved → /Users/joshmuthu/thesis/scratch_hsp_checks/logret/results_simple/robust_stats_phase_ii.csv
+saved → /Users/joshmuthu/thesis/scratch_hsp_checks/logret/gen_simple/robust_stats.tex (report macros, unified battery)

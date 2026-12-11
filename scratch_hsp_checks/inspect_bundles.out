@@ -1,0 +1,28 @@
+====================================================================== phase_i_v0_w252
+closed_loop keys: ['config', 'backtest', 'credit_history', 'utility_frame']
+config: {'tag': 'phase_i_v0_w252', 'K': 17, 'linkage_method': 'single', 'window_size': 252, 'lookback_days': 252, 'holding_days': 21, 'transaction_cost_bps': 5.0, 'gamma_ema': 0.3, 'selection_method': 'correlation', 'discovery_method': 'dynotears', 'discovery_kwargs': {}, 'selector_kwargs': {'alpha': 0.6, 'burn_in_rebalances': 3}, 'sensitivities_kwargs': {}, 'correlation_kwargs': {}, 'n_rebalances': 215}
+backtest type: <class 'pipeline.portfolio.backtest.BacktestResult'> ['meta', 'nav_gross', 'nav_net', 'rebalances', 'to_frame']
+rebalance record type: <class 'pipeline.portfolio.backtest.RebalanceRecord'> ['asset_names', 'holding_end', 'holding_returns', 'holding_returns_net', 'holding_reward', 'index', 'rebalance_date', 'turnover', 'weights']
+n rebalances: 215 2007-01-03 00:00:00 2024-11-08 00:00:00
+weights[0] head: {'PEP': 0.04013627016304763, 'USB': 0.03718371669029954, 'GIS': 0.03657657227603346} n= 91
+credit_history[0] type: <class 'pipeline.feedback.utility.CreditAttribution'> ['credits', 'holding_end', 'influences', 'rebalance_date', 'reward']
+shakedown keys: ['config', 'timings', 'universe', 'joint_columns', 'driver_columns', 'asset_columns', 'k_calibration', 'backtest_summary', 'selected_drivers_per_rebalance', 'nav_gross', 'nav_net']
+shakedown config: {'start': '2005-01-03', 'end': '2024-12-31', 'backtest_start': '2007-01-03', 'n_assets': 30, 'K_default': 17, 'use_k_calibration': False, 'k_calibration_B': 50, 'rebalance_step_days': 21, 'window_size': 252, 'lookback_days': 252, 'holding_days': 21, 'transaction_cost_bps': 5.0, 'gamma_ema': 0.3, 'alpha': 0.6, 'burn_in_rebalances': 3, 'linkage_method': 'single', 'selection_method': 'correlation', 'discovery_method': 'dynotears', 'tag': 'phase_i_v0_w252', 'K_used': 17, 'timings_s': {'universe_build_s': 3.719329833984375e-05, 'assets_fetch_s': 0.23009514808654785, 'drivers_build_s': 0.22406721115112305, 'joint_build_s': 0.01531219482421875, 'closed_loop_s': 373.48466897010803}}
+n universe: 99 n drivers: 33 n assets: 99
+selected drivers first: 2007-01-03 ['ewg_logret', 'eem_logret', 'efa_logret', 'ewu_logret', 'ewj_logret', 'gold_logret', 'dgs5_diff', 'dgs10_diff', 'dgs2_diff', 'vix', 'wti_logret', 'dgs30_diff', 'silver_logret', 'brent_logret', 'dgs3m_diff', 't10y3m_diff', 'copper_logret'] K= 17
+K counts: {17: 215}
+net Sharpe (collate method): 0.370921164357341
+====================================================================== phase_i_v0_w504
+closed_loop keys: ['config', 'backtest', 'credit_history', 'utility_frame']
+config: {'tag': 'phase_i_v0_w504', 'K': 17, 'linkage_method': 'single', 'window_size': 504, 'lookback_days': 504, 'holding_days': 21, 'transaction_cost_bps': 5.0, 'gamma_ema': 0.3, 'selection_method': 'correlation', 'discovery_method': 'dynotears', 'discovery_kwargs': {}, 'selector_kwargs': {'alpha': 0.6, 'burn_in_rebalances': 3}, 'sensitivities_kwargs': {}, 'correlation_kwargs': {}, 'n_rebalances': 215}
+backtest type: <class 'pipeline.portfolio.backtest.BacktestResult'> ['meta', 'nav_gross', 'nav_net', 'rebalances', 'to_frame']
+rebalance record type: <class 'pipeline.portfolio.backtest.RebalanceRecord'> ['asset_names', 'holding_end', 'holding_returns', 'holding_returns_net', 'holding_reward', 'index', 'rebalance_date', 'turnover', 'weights']
+n rebalances: 215 2007-01-03 00:00:00 2024-11-08 00:00:00
+weights[0] head: {'AAPL': 0.01098901098901099, 'PEP': 0.01098901098901099, 'NVDA': 0.01098901098901099} n= 91
+credit_history[0] type: <class 'NoneType'> None
+shakedown keys: ['config', 'timings', 'universe', 'joint_columns', 'driver_columns', 'asset_columns', 'k_calibration', 'backtest_summary', 'selected_drivers_per_rebalance', 'nav_gross', 'nav_net']
+shakedown config: {'start': '2005-01-03', 'end': '2024-12-31', 'backtest_start': '2007-01-03', 'n_assets': 30, 'K_default': 17, 'use_k_calibration': False, 'k_calibration_B': 50, 'rebalance_step_days': 21, 'window_size': 504, 'lookback_days': 504, 'holding_days': 21, 'transaction_cost_bps': 5.0, 'gamma_ema': 0.3, 'alpha': 0.6, 'burn_in_rebalances': 3, 'linkage_method': 'single', 'selection_method': 'correlation', 'discovery_method': 'dynotears', 'tag': 'phase_i_v0_w504', 'K_used': 17, 'timings_s': {'universe_build_s': 3.695487976074219e-05, 'assets_fetch_s': 0.23020005226135254, 'drivers_build_s': 0.22399592399597168, 'joint_build_s': 0.015447139739990234, 'closed_loop_s': 369.305123090744}}
+n universe: 99 n drivers: 33 n assets: 99
+selected drivers first: 2008-01-03 ['eem_logret', 'efa_logret', 'ewu_logret', 'ewg_logret', 'ewj_logret', 'dgs2_diff', 'dgs5_diff', 'baa10y_diff', 't10y2y_diff', 'dgs10_diff', 'jpyusd_logret', 'wti_logret', 'gold_logret', 'dgs30_diff', 'vix', 'copper_logret', 'silver_logret'] K= 17
+K counts: {17: 203}
+net Sharpe (collate method): 0.37042818343766976

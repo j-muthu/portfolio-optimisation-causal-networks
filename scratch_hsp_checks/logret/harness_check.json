@@ -1,0 +1,14 @@
+{
+  "phase_ii_matrix.csv": true,
+  "phase_ii_contrasts.csv": true,
+  "robust_stats_phase_ii.csv": true,
+  "oos_slice.csv": true,
+  "oos_contrasts.csv": true,
+  "submission/_generated/robust_stats.tex": {
+    "rsDtwosDSRWthree": [
+      "0.920",
+      "0.921"
+    ]
+  },
+  "submission/_generated/oos_stats.tex": true
+}

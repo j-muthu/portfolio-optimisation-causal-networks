@@ -1,0 +1,28 @@
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-01-03: insufficient lookback (have 252 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-02-02: insufficient lookback (have 273 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-03-06: insufficient lookback (have 294 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-04-04: insufficient lookback (have 315 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-05-04: insufficient lookback (have 336 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-06-05: insufficient lookback (have 357 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-07-05: insufficient lookback (have 378 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-08-03: insufficient lookback (have 399 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-09-04: insufficient lookback (have 420 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-10-03: insufficient lookback (have 441 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-11-01: insufficient lookback (have 462 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-12-03: insufficient lookback (have 483 days, need 504) — using equal-weight
+{
+  "window": 504,
+  "device": "cpu",
+  "seed": 0,
+  "torch": "2.12.0",
+  "n_windows_refit": 203,
+  "n_windows_with_cache_entry": 203,
+  "n_windows_S_bit_identical_to_cache": 0,
+  "max_abs_dS_vs_cache": 1.6801059246063232e-06,
+  "n_windows_arch_differs_from_cache": 0,
+  "max_abs_weight_diff_vs_stored": 0.0,
+  "n_rebalances_weights_differ_gt_1e-12": 0,
+  "sharpe_stored": 0.37042818343766976,
+  "sharpe_refit": 0.37042818343766976,
+  "runtime_s": 415.50077271461487
+}

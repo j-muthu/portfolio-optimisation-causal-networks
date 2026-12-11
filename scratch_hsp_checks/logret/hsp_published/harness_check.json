@@ -1,0 +1,9 @@
+{
+  "phase_ii_matrix.csv (rows other than HSP)": true,
+  "phase_ii_contrasts.csv (contrasts not involving V0 or V1)": true,
+  "robust_stats_phase_ii.csv == HSP-rerun output": true,
+  "oos_slice.csv": true,
+  "oos_contrasts.csv": true,
+  "robust_stats.tex == HSP-rerun output": true,
+  "oos_stats.tex == submission": true
+}

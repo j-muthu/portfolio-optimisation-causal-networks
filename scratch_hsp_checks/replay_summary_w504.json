@@ -1,0 +1,17 @@
+{
+  "window": 504,
+  "n_rebalances": 215,
+  "n_rebalances_with_hsp": 203,
+  "n_ffnn_cache_hits": 203,
+  "n_ffnn_calls": 203,
+  "max_abs_weight_diff_OFF_vs_stored": 0.0,
+  "max_abs_weight_diff_ON_vs_stored": 0.021955919332793346,
+  "median_over_dates_ON_vs_stored": 0.010043584548411259,
+  "n_dates_ON_differs_gt_1e-12": 203,
+  "n_dates_OFF_differs_gt_1e-12": 0,
+  "sharpe_stored_bundle": 0.37042818343766976,
+  "sharpe_replay_OFF": 0.37042818343766976,
+  "sharpe_replay_ON": 0.3768542250808984,
+  "runtime_s_off": 440.9175841808319,
+  "runtime_s_on": 8.663873195648193
+}

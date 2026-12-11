@@ -1,0 +1,52 @@
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-01-03: insufficient lookback (have 252 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-02-02: insufficient lookback (have 273 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-03-06: insufficient lookback (have 294 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-04-04: insufficient lookback (have 315 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-05-04: insufficient lookback (have 336 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-06-05: insufficient lookback (have 357 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-07-05: insufficient lookback (have 378 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-08-03: insufficient lookback (have 399 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-09-04: insufficient lookback (have 420 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-10-03: insufficient lookback (have 441 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-11-01: insufficient lookback (have 462 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-12-03: insufficient lookback (have 483 days, need 504) — using equal-weight
+{"tag": "phase_i_v1_varlingam_w504", "mode": "off", "runtime_s": 190.5, "sharpe": 0.35674308427563883, "sharpe_stored": 0.35674308427563883, "vs_stored_max_abs_dw": 0.0, "vs_stored_n_rebalances_dw_gt_0": 0, "vs_stored_n_rebalances": 215, "d_disc_hits": 203, "d_disc_miss": 0, "d_ffnn_cache": 203, "d_ffnn_memo": 0, "d_ffnn_trained": 0, "d_corr_memo": 0}
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-01-03: insufficient lookback (have 252 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-02-02: insufficient lookback (have 273 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-03-06: insufficient lookback (have 294 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-04-04: insufficient lookback (have 315 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-05-04: insufficient lookback (have 336 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-06-05: insufficient lookback (have 357 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-07-05: insufficient lookback (have 378 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-08-03: insufficient lookback (have 399 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-09-04: insufficient lookback (have 420 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-10-03: insufficient lookback (have 441 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-11-01: insufficient lookback (have 462 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-12-03: insufficient lookback (have 483 days, need 504) — using equal-weight
+{"tag": "phase_i_v2_varlingam_w504", "mode": "off", "runtime_s": 195.5, "sharpe": 0.35674308427563883, "sharpe_stored": 0.35674308427563883, "vs_stored_max_abs_dw": 0.0, "vs_stored_n_rebalances_dw_gt_0": 0, "vs_stored_n_rebalances": 215, "d_disc_hits": 0, "d_disc_miss": 0, "d_ffnn_cache": 0, "d_ffnn_memo": 203, "d_ffnn_trained": 0, "d_corr_memo": 0}
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-01-03: insufficient lookback (have 252 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-02-02: insufficient lookback (have 273 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-03-06: insufficient lookback (have 294 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-04-04: insufficient lookback (have 315 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-05-04: insufficient lookback (have 336 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-06-05: insufficient lookback (have 357 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-07-05: insufficient lookback (have 378 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-08-03: insufficient lookback (have 399 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-09-04: insufficient lookback (have 420 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-10-03: insufficient lookback (have 441 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-11-01: insufficient lookback (have 462 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-12-03: insufficient lookback (have 483 days, need 504) — using equal-weight
+{"tag": "phase_i_v1_varlingam_w504", "mode": "published", "runtime_s": 178.1, "sharpe": 0.36912950396439287, "sharpe_stored": 0.35674308427563883, "vs_stored_max_abs_dw": 0.02264016127943176, "vs_stored_n_rebalances_dw_gt_0": 203, "vs_stored_n_rebalances": 215, "d_disc_hits": 0, "d_disc_miss": 0, "d_ffnn_cache": 0, "d_ffnn_memo": 203, "d_ffnn_trained": 0, "d_corr_memo": 0, "vs_off_max_abs_dw": 0.02264016127943176, "vs_off_n_rebalances_dw_gt_0": 203, "vs_off_n_rebalances": 215, "n_rebalances_selection_differs_from_off": 0, "check_max_abs_B_diff_float32": 2.8312206268310547e-06, "check_max_abs_B_diff_float64": 2.19824158875781e-14, "check_max_nearestPD_iters": 1, "check_max_abs_w_diff_nearestPD_vs_nearest_psd": 0.0, "check_n_rebalances_w_differ": 0}
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-01-03: insufficient lookback (have 252 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-02-02: insufficient lookback (have 273 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-03-06: insufficient lookback (have 294 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-04-04: insufficient lookback (have 315 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-05-04: insufficient lookback (have 336 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-06-05: insufficient lookback (have 357 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-07-05: insufficient lookback (have 378 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-08-03: insufficient lookback (have 399 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-09-04: insufficient lookback (have 420 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-10-03: insufficient lookback (have 441 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-11-01: insufficient lookback (have 462 days, need 504) — using equal-weight
+WARNING:pipeline.closed_loop:Closed-loop strategy at 2007-12-03: insufficient lookback (have 483 days, need 504) — using equal-weight
+{"tag": "phase_i_v2_varlingam_w504", "mode": "published", "runtime_s": 160.9, "sharpe": 0.36912950396439287, "sharpe_stored": 0.35674308427563883, "vs_stored_max_abs_dw": 0.02264016127943176, "vs_stored_n_rebalances_dw_gt_0": 203, "vs_stored_n_rebalances": 215, "d_disc_hits": 0, "d_disc_miss": 0, "d_ffnn_cache": 0, "d_ffnn_memo": 203, "d_ffnn_trained": 0, "d_corr_memo": 0, "vs_off_max_abs_dw": 0.02264016127943176, "vs_off_n_rebalances_dw_gt_0": 203, "vs_off_n_rebalances": 215, "n_rebalances_selection_differs_from_off": 0, "check_max_abs_B_diff_float32": 2.8312206268310547e-06, "check_max_abs_B_diff_float64": 2.19824158875781e-14, "check_max_nearestPD_iters": 1, "check_max_abs_w_diff_nearestPD_vs_nearest_psd": 0.0, "check_n_rebalances_w_differ": 0}

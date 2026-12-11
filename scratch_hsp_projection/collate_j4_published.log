@@ -1,0 +1,50 @@
+Reproducibility — fresh K=17 (frozen EEM) vs committed headline:
+  V0 w252: fresh=0.3794  committed=0.3794  Δ=+0.0000
+  V1 w252: fresh=0.3871  committed=0.3871  Δ=+0.0000
+  V0 w504: fresh=0.3797  committed=0.3797  Δ=+0.0000
+  V1 w504: fresh=0.3908  committed=0.3908  Δ=+0.0000
+
+J4a — K-sensitivity (V1 vs V0):
+ window  K  sharpe_V0  sharpe_V1  dsharpe_V1_minus_V0  p_value  maxdd_V1
+    252 10     0.3767     0.3876               0.0110    0.253   -0.5160
+    252 14     0.3854     0.3870               0.0016    0.838   -0.5211
+    252 17     0.3794     0.3871               0.0077    0.416   -0.5155
+    252 20     0.3936     0.3906              -0.0031    0.710   -0.5158
+    252 25     0.3843     0.3900               0.0058    0.479   -0.5158
+    504 10     0.3682     0.3895               0.0213    0.019   -0.5264
+    504 14     0.3759     0.3908               0.0148    0.058   -0.5270
+    504 17     0.3797     0.3908               0.0110    0.200   -0.5270
+    504 20     0.3731     0.3908               0.0177    0.032   -0.5270
+    504 25     0.3748     0.3908               0.0160    0.026   -0.5270
+
+  pivot — net Sharpe by variant × K:
+  w252:
+    sharpe_V0  sharpe_V1  dsharpe_V1_minus_V0  p_value
+K                                                     
+10     0.3767     0.3876               0.0110    0.253
+14     0.3854     0.3870               0.0016    0.838
+17     0.3794     0.3871               0.0077    0.416
+20     0.3936     0.3906              -0.0031    0.710
+25     0.3843     0.3900               0.0058    0.479
+  w504:
+    sharpe_V0  sharpe_V1  dsharpe_V1_minus_V0  p_value
+K                                                     
+10     0.3682     0.3895               0.0213    0.019
+14     0.3759     0.3908               0.0148    0.058
+17     0.3797     0.3908               0.0110    0.200
+20     0.3731     0.3908               0.0177    0.032
+25     0.3748     0.3908               0.0160    0.026
+
+J4b — alpha/gamma sweep (V2 vs V1 open-loop, w252):
+ alpha  gamma  sharpe_V2  dsharpe_V2_minus_V1  p_value
+   0.4    0.1     0.3871                  0.0      1.0
+   0.4    0.3     0.3871                  0.0      1.0
+   0.4    0.5     0.3871                  0.0      1.0
+   0.6    0.1     0.3871                  0.0      1.0
+   0.6    0.3     0.3871                  0.0      1.0
+   0.6    0.5     0.3871                  0.0      1.0
+   0.8    0.1     0.3871                  0.0      1.0
+   0.8    0.3     0.3871                  0.0      1.0
+   0.8    0.5     0.3871                  0.0      1.0
+
+saved → /Users/joshmuthu/thesis/scratch_hsp_projection/results_published/j4a_k_sensitivity.csv, /Users/joshmuthu/thesis/scratch_hsp_projection/results_published/j4b_alpha_gamma.csv
