@@ -1,0 +1,26 @@
+contrasts by source:
+source
+phase_ii_contrasts    117
+struct_rp              12
+k_sweep                10
+alpha_gamma             9
+paper_numbers           1
+
+family size m = 149, alpha = 0.05, corrected threshold = 0.000336
+contrasts below the threshold: 0
+smallest p-value: 0.003 (V1-V0 K=10, 504 days)
+it would survive in any family of at most 16 contrasts
+within the 10 driver-count contrasts alone, survivors: [{'contrast': 'V1-V0 K=10', 'window': 504, 'p_value': 0.003}]
+
+ten smallest p-values:
+            source        contrast    method  window  p_value  p_bonferroni
+           k_sweep      V1-V0 K=10               504   0.0030        0.4470
+phase_ii_contrasts       D0pc-CORR dynotears     189   0.0058        0.8642
+phase_ii_contrasts           D4-D0 varlingam     504   0.0078        1.0000
+phase_ii_contrasts     HERC0-HERCC      herc     189   0.0168        1.0000
+phase_ii_contrasts         D0-CORR varlingam     189   0.0220        1.0000
+phase_ii_contrasts        D2s-CORR varlingam     252   0.0228        1.0000
+phase_ii_contrasts         D0-CORR varlingam     252   0.0272        1.0000
+phase_ii_contrasts           D0-V0 dynotears     252   0.0276        1.0000
+           k_sweep      V1-V0 K=20               504   0.0280        1.0000
+phase_ii_contrasts GRANGER-DYNO@D3   granger     252   0.0306        1.0000
