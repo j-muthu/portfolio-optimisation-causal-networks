@@ -1,0 +1,9 @@
+  contrast     method  window  delta_sharpe  ci_lower  ci_upper  p_value
+0  D3-CORR  dynotears     189        0.0121 -0.048057  0.072203   0.7020
+1  D3-CORR  dynotears     252       -0.0072 -0.063882  0.048595   0.7946
+2  D3-CORR  dynotears     378        0.0147 -0.042657  0.069828   0.6174
+3  D3-CORR  dynotears     504        0.0244 -0.029687  0.078101   0.3752
+4  D3-CORR  varlingam     189        0.0209 -0.041144  0.087884   0.5106
+5  D3-CORR  varlingam     252       -0.0021 -0.060037  0.055870   0.9448
+6  D3-CORR  varlingam     378        0.0188 -0.038259  0.075969   0.5200
+7  D3-CORR  varlingam     504        0.0201 -0.037930  0.077255   0.4872

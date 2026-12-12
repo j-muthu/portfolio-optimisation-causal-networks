@@ -71,7 +71,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent Hierarchical portfolio allocators typically take the return correlation matrix as their input, but correlation carries no notion of direction or causality. Causal discovery algorithms supply this as a directed acyclic graph (DAG), which can be decomposed into a skeleton (which assets are linked) and edge orientations (which assets affect which). This paper asks whether replacing the correlation matrix in hierarchical allocation with a causal graph improves performance, and how much of any improvement comes from the skeleton rather than the orientations. I feed an identical DAG to two classes of allocators: one that uses only the graph's skeleton, and a new family that also uses its edge orientations. Comparing them with each other and with standard Hierarchical Risk Parity (HRP) decomposes the effect of the graph into its two components. I estimate this decomposition on a 99-asset subset of the S\&P~500 over 2007--2024, with four estimation windows from 9 months to 2 years, using DYNOTEARS and VARLiNGAM for causal discovery. Replacing the correlation matrix with a causal DAG does not improve the Sharpe ratio. Standard HRP outperforms the graph-fed allocators at the two shorter windows, while at the two longer windows, that is not the case (though the performance difference is slight). The skeleton lowers performance at every window and the edge orientations offset this, so the total effect is indistinguishable from zero. The orientations' contribution comes from the DAG's removal of the common market factor: a de-factored covariance built without any graph reproduces it. No comparison is statistically significant after accounting for the search over allocators.
+\noindent Hierarchical portfolio allocators typically take the return correlation matrix as their input, but correlation carries no notion of direction or causality. Causal discovery algorithms supply this as a directed acyclic graph (DAG), which can be decomposed into a skeleton (which assets are linked) and edge orientations (which assets affect which). This paper asks whether replacing the correlation matrix in hierarchical allocation with a causal graph improves performance, and how much of any improvement comes from the skeleton rather than the orientations. I feed an identical DAG to two classes of allocators: one that uses only the graph's skeleton, and a new family that also uses its edge orientations. Comparing them with each other and with standard Hierarchical Risk Parity (HRP) decomposes the effect of the graph into its two components. I estimate this decomposition on a 99-asset subset of the S\&P~500 over 2007--2024, with four estimation windows from 9 months to 2 years, using DYNOTEARS and VARLiNGAM for causal discovery. Replacing the correlation matrix with a causal DAG does not improve the Sharpe ratio. Standard HRP outperforms every graph-fed hierarchical allocator at the two shorter windows, while at the two longer windows, that is not the case (though the performance difference is slight). The skeleton lowers performance at every window and the edge orientations offset part or all of this, so the total effect is indistinguishable from zero. The orientations' contribution comes from the DAG's removal of the common market factor: a de-factored covariance built without any graph reproduces it. No Sharpe-ratio comparison is statistically significant after accounting for the search over allocators. A test on mean returns rejects only because one allocator earns more by taking more risk.
 
 \medskip
 \noindent\textbf{Keywords:} hierarchical risk parity, causal discovery, DYNOTEARS, portfolio allocation, multiple testing.
@@ -290,19 +290,19 @@ established inference tools to the question:
 
 \label{sec:quantified-results}
 
-I find that the causal graph does not yield a performance improvement over the correlation matrix as an input to hierarchical allocation. The graph's skeleton has a negative effect on performance at every estimation window, while the edge orientations have a positive effect relative to the skeleton. The edge orientations' relative performance improvement is due to the fact that the implied covariance removes the common market factor, so it does not actually require a graph. I find the total net effect of using the skeleton and the edge orientations together (relative to the correlational baseline) to be statistically indistinguishable from zero at every estimation window. None of the comparisons between different allocators are statistically significant after accounting for the search over allocators.
+I find that the causal graph does not yield a performance improvement over the correlation matrix as an input to hierarchical allocation. The graph's skeleton has a negative effect on performance at every estimation window, while the edge orientations have a positive effect relative to the skeleton. The edge orientations' relative performance improvement is due to the fact that the implied covariance removes the common market factor, so it does not actually require a graph. I find the total net effect of using the skeleton and the edge orientations together (relative to the correlational baseline) to be statistically indistinguishable from zero at every estimation window. None of the Sharpe-ratio comparisons between different allocators are statistically significant after accounting for the search over allocators. The one family-wise test that rejects, Hansen's SPA test on mean returns over the full family, does so only because one allocator earns a higher mean return by taking more risk.
 The headline results are as follows, with the full results discussed in
 Section~\ref{chap:evaluation}:
 
 \begin{itemize}[itemsep=2pt, topsep=3pt]
-  \item The causal graph yields no performance gain over correlation. \semcovhrp{}, the allocator that uses the DAG's implied covariance for allocation, has a difference of $-0.017$ to $+0.013$ Sharpe (net of 5\,bps transaction costs) compared to \corrhrp{} (the baseline HRP allocator) across the 4 estimation windows. None of those results are significant (all $p \geq 0.36$). 
-  Hansen's SPA test, which is conducted across all the causal allocators against \corrhrp{}, does not reject the null hypothesis of no gain at any estimation window, nor when the windows are pooled.
-  \item Decomposing the causal graph's performance into its two aspects shows that both have consistent relative effects. At every window, the skeleton has a negative effect ($-0.003$ to $-0.028$), while the edge orientations have a positive effect ($+0.009$ to $+0.021$). The two aspects' effects roughly offset each other so that the total is indistinguishable from zero.
-  \item A generic, graph-free sparse network replicates the performance impact from the discovered graph's skeleton: a partial-correlation network of comparable density, built without any causal discovery, matches the net Sharpe of the skeleton-only allocators at every window (the differences range from $-0.020$ to $+0.012$, $p \geq 0.07$), with both underperforming \corrhrp{}. This answers the first sub-question of Section~\ref{sec:question}: the skeleton's contribution can be reproduced by any sparse dependence structure of similar density.
-  \item The performance gain attributable to the edge orientations is due to market-factor removal, not edge directions: a de-factored covariance, built without any graph, reproduces the net Sharpe of the edge-orientation-aware allocators at every window (with the differences between them ranging from $-0.011$ to $+0.001$). The orientation gains are below the minimum detectable effect, which bounds the edge-orientation-aware allocators to yielding a maximum gain of approximately $0.04$ Sharpe over the skeleton-only allocators. Note that the above results are specific to DYNOTEARS-discovered graphs; under VARLiNGAM graphs, they show no systematic gain (6 of 12 contrasts positive, mean $0.000$). This answers the second sub-question.
+  \item The causal graph yields no performance gain over correlation. \semcovhrp{}, the allocator that uses the DAG's implied covariance for allocation, has a difference of $-0.023$ to $+0.007$ Sharpe (net of 5\,bps transaction costs) compared to \corrhrp{} (the baseline HRP allocator) across the 4 estimation windows. None of those results are significant (all $p \geq 0.19$).
+  Hansen's SPA test, conducted across the narrowed family of causal allocators against \corrhrp{}, does not reject the null hypothesis of no gain at any estimation window, nor when the windows are pooled. Across the full family, it rejects at 3 of the 4 windows, but only because of \structrp{}, which earns a higher mean return by taking more risk; its Sharpe ratio does not differ significantly from \corrhrp{}'s at any window ($p \geq 0.37$).
+  \item Decomposing the causal graph's performance into its two aspects shows that both have consistent relative effects. At every window, the skeleton has a negative effect ($-0.005$ to $-0.029$), while the edge orientations have a positive effect ($+0.005$ to $+0.016$). The orientations offset part of the skeleton's effect at the two shorter windows and all of it at the two longer windows, so that the total is indistinguishable from zero.
+  \item A generic, graph-free sparse network replicates the performance impact from the discovered graph's skeleton: a partial-correlation network of comparable density, built without any causal discovery, matches the net Sharpe of the skeleton-only allocators at every window (the differences range from $-0.020$ to $+0.012$, $p \geq 0.068$), with both underperforming \corrhrp{}. This answers the first sub-question of Section~\ref{sec:question}: the skeleton's contribution can be reproduced by any sparse dependence structure of similar density.
+  \item The performance gain attributable to the edge orientations is due to market-factor removal, not edge directions: a de-factored covariance, built without any graph, reproduces the net Sharpe of the edge-orientation-aware allocators at every window (with the differences between them ranging from $-0.009$ to $-0.004$). The orientation gains are below the minimum detectable effect, which bounds the edge-orientation-aware allocators to yielding a maximum gain of approximately $0.04$ Sharpe over the skeleton-only allocators. Note that the above results are specific to DYNOTEARS-discovered graphs; under VARLiNGAM graphs, they show no systematic gain (6 of 12 contrasts positive, mean $+0.001$). This answers the second sub-question.
 \end{itemize}
 
-On the 2025--26 out-of-sample slice (consisting of 19 rebalances, from January 2025 to August 2026), I find that the marginal performance impacts of the orientation contribution and the total were positive at every window: see Section~\ref{sec:oos}.
+On the 2025--26 out-of-sample slice (consisting of 19 rebalances, from January 2025 to August 2026), I find that the marginal performance impacts of the orientation contribution and the total were positive at every window for \semcovhrp{}: see Section~\ref{sec:oos}.
 
 \label{sec:structure}
 
@@ -312,6 +312,7 @@ Then Section~\ref{chap:allocators} defines the novel allocators I create and set
 Section~\ref{chap:evaluation} then conducts the decomposition and statistical inference to answer the research question.
 Section~\ref{chap:conclusion} concludes.
 The full result tables, hyperparameters, and reproduction instructions are located in Appendix~\ref{app:tables}.
+This version corrects two errors in the first version of this paper, in how the backtest compounds returns and in my implementation of HSP's clustering step. I have recomputed every performance result with the corrected code, and Section~\ref{sec:caveats} describes what changed.
 
 \section{Background and related work}
 \label{chap:background}
@@ -710,7 +711,8 @@ In Section~\ref{sec:oos} I see how the allocators perform out-of-sample, and fin
 
 I use the same backtest to measure the performance of every allocator configuration I consider. I use a fixed 99-asset subset of the S\&P~500, monthly rebalancing over 2007--2024, estimation windows of 189, 252, 378 and 504 trading days (both for fitting the causal graphs and for estimating the sample covariance), and impose transaction costs of 5\,bps per unit of one-way turnover (I also check other transaction cost values for robustness in Section~\ref{sec:robustness}).
 From January 2007 to November 2024, inclusive, there are 215 monthly rebalances at each estimation window. Because there is a lag before the longer estimation windows can be used for rebalancing portfolios, the 378- and 504-day windows have only 209 and 203 rebalances that are fed by the DAGs, respectively; the earliest months just use equal weighting.
-I define ``performance'' to be out-of-sample, net-of-cost, annualised Sharpe ratio of daily portfolio returns: see Table~\ref{tab:return-terms} in Appendix~\ref{app:tables} which reports this annualised Sharpe alongside compound annual growth rate (CAGR), maximum drawdown and mean turnover.
+I define ``performance'' to be out-of-sample, net-of-cost, annualised Sharpe ratio of daily portfolio returns, with no risk-free rate subtracted: see Table~\ref{tab:return-terms} in Appendix~\ref{app:tables} which reports this annualised Sharpe alongside compound annual growth rate (CAGR), maximum drawdown and mean turnover.
+The allocators estimate their inputs from daily log returns, but the backtest compounds simple returns: I convert each asset's daily log return $r$ to the simple return $e^{r}-1$ before updating the portfolio's value.
 
 I perform inference using a variety of statistics.
 For pairwise contrasts, I use the Politis--Romano stationary block bootstrap \cite{politis1994stationary} with 10{,}000 resamples and a mean block length of 21 days, resampling the joint return panel so as to maintain cross-strategy correlation.
@@ -729,20 +731,19 @@ To answer this, I test for a difference between the \corrhrp{} baseline and the 
 \corrhrp{}'s Sharpe ratios are $\rsCorrSharpeWone$,
 $\rsCorrSharpe$, $\rsCorrSharpeWthree$ and $\rsCorrSharpeWfive$ for the
 189-, 252-, 378- and 504-day windows, respectively.
-At these respective windows, \semcovhrp{} (the edge-orientation-aware allocator that uses the implied covariance of the DAG at the allocation step) differs from that baseline by $-0.004$, $-0.017$, $+0.006$ and $+0.013$ ($p=0.36$--$0.82$, see Table~\ref{tab:decomp}).
-Similarly, \toposemcovhrp{}, which also uses the DAG's topological order at the ordering step, differs from \corrhrp{} by $-0.003$, $-0.021$, $+0.012$ and $+0.016$, respectively ($p=0.25$--$0.87$).
+At these respective windows, \semcovhrp{} (the edge-orientation-aware allocator that uses the implied covariance of the DAG at the allocation step) differs from that baseline by $-0.009$, $-0.023$, $+0.000$ and $+0.007$ ($p=0.20$--$1.00$, see Table~\ref{tab:decomp}).
+Similarly, \toposemcovhrp{}, which also uses the DAG's topological order at the ordering step, differs from \corrhrp{} by $-0.011$, $-0.027$, $+0.007$ and $+0.010$, respectively ($p=0.14$--$0.70$).
 There are a total of 20 comparisons between the DYNOTEARS-fed
-allocators and \corrhrp{} (5 allocators at 4 windows). Only 6 of these DYNOTEARS comparisons are positive, and all of these 6 are at the two longer windows, and only 1 of the 20 VARLiNGAM comparisons is positive.
-At the two shorter windows, \corrhrp{} outperforms every graph-fed allocator, regardless of the discovery method.
+allocators and \corrhrp{} (5 allocators at 4 windows). Only 6 of these DYNOTEARS comparisons are positive, and all of these 6 are at the two longer windows, and none of the 20 VARLiNGAM comparisons is positive.
+At the two shorter windows, \corrhrp{} outperforms all 5 of these allocators, regardless of the discovery method.
 
-In summary, the causal graph does not improve on the correlation matrix, and at the shorter windows it is worse. Within the DYNOTEARS primary family no shortfall reaches significance (the closest is \skelhrp{} against \corrhrp{} at 252 days, $-0.028$ at $p=0.056$); under VARLiNGAM graphs, \semcovhrp{} falls short of the baseline by $-0.071$ at 189 days ($p=0.036$) and $-0.042$ at 252 days ($p=0.046$). The answer to the first part of the research question is therefore no.
+In summary, the causal graph does not improve on the correlation matrix, and at the shorter windows it is worse. Within the DYNOTEARS primary family, one shortfall reaches $p<0.05$ before any correction for the search: \skelhrp{} against \corrhrp{} at 252 days ($-0.029$, $p=0.039$). Under VARLiNGAM graphs, \semcovhrp{} falls short of the baseline by $-0.065$ at 189 days ($p=0.035$) and $-0.044$ at 252 days ($p=0.031$). The answer to the first part of the research question is therefore no.
 I conduct a deeper check of this by running Hansen's SPA test (where the
 null hypothesis is that no allocator in the family outperforms
 \corrhrp{}) on two families at each window, with the candidates
 drawn from both discovery methods.
-The test does not reject the null at any window, for
-either the full family of 7 allocators or the narrowed family of 5, nor
-when the 4 windows are pooled: see Section~\ref{sec:multiplicity} for further details.
+Over the narrowed family of 5 allocators, the test does not reject the null at any window, nor when the 4 windows are pooled.
+Over the full family of 7, it rejects at the 189-, 378- and 504-day windows. Section~\ref{sec:multiplicity} shows that a single allocator outside the narrowed family, \structrp{}, causes each of these rejections, and that it does so through a higher mean return, not a higher Sharpe ratio.
 
 Though the total effect of the causal graph is zero, the decomposition in Section~\ref{sec:decomposition} identifies the relative contributions of the two separate aspects of the graph.
 
@@ -756,16 +757,16 @@ The numerical values are in Table~\ref{tab:decomp}, and Figure~\ref{fig:heatmap}
 full matrix across allocators, discovery methods, and estimation windows.
 The second part of the research question, how much of any improvement is attributable
 to the graph's skeleton versus its edge orientations, is answered by two features.
-First, the skeleton's marginal effect (\skelhrp{} minus \corrhrp{}) is negative at every window: $-0.019$, $-0.028$, $-0.003$, and $-0.008$ at the 189-, 252-, 378-, and 504-day windows, respectively. 
+First, the skeleton's marginal effect (\skelhrp{} minus \corrhrp{}) is negative at every window: $-0.019$, $-0.029$, $-0.005$, and $-0.009$ at the 189-, 252-, 378-, and 504-day windows, respectively.
 Second, the edge orientations' marginal effect (\semcovhrp{} minus \skelhrp{}) is
-positive at every window: $+0.015$, $+0.011$, $+0.009$, and $+0.021$, respectively. 
-All 12 of the comparisons between DYNOTEARS edge-orientation-aware allocators and \skelhrp{} are non-negative to three decimal places (Figure~\ref{fig:forest}).
-Though the point estimates of the performance effects for the two components above have opposite signs, none of them is statistically distinguishable from zero (Table~\ref{tab:decomp}) at any window.
-I also conduct Hansen's SPA test to compare the family of edge-orientation-aware allocators to \skelhrp{} under both causal discovery methods. I find that it does not reject the null that none of them outperforms \skelhrp{} at any window; see Section~\ref{sec:multiplicity} for further details.
+positive at every window: $+0.010$, $+0.006$, $+0.005$, and $+0.016$, respectively.
+Of the 12 comparisons between DYNOTEARS edge-orientation-aware allocators and \skelhrp{}, 11 are positive; the exception is \topohrp{} at 189 days ($-0.003$; Figure~\ref{fig:forest}).
+Though the point estimates of the performance effects for the two components above have opposite signs, only one of them differs from zero at the $5\%$ level before correcting for the search: the skeleton's effect at 252 days ($p=0.039$, Table~\ref{tab:decomp}). No orientation contrast does.
+I also conduct Hansen's SPA test to compare the family of edge-orientation-aware allocators to \skelhrp{} under both causal discovery methods. Over the narrowed family, it does not reject the null that none of them outperforms \skelhrp{} at any window. Over the full family, it rejects at every window, again because of \structrp{}; see Section~\ref{sec:multiplicity} for further details.
 
-The skeleton-only allocator discussed above is \skelhrp{}: as mentioned in Section~\ref{sec:baselines}, the alternative symmetrised allocator is \undirhrp{}, which is more strongly orientation-blind. Using this allocator, the skeleton's contribution over \corrhrp{} becomes $-0.022$, $-0.026$, $+0.005$ and $+0.011$ across the 4 windows, and the relative contribution of the edge orientations over \undirhrp{} is $+0.017$, $+0.009$, $+0.001$ and $+0.001$ for \semcovhrp{} and $+0.018$, $+0.005$, $+0.007$ and $+0.005$ for \toposemcovhrp{}. Note that these are point estimates and not formally tested. 
+The skeleton-only allocator discussed above is \skelhrp{}: as mentioned in Section~\ref{sec:baselines}, the alternative symmetrised allocator is \undirhrp{}, which is more strongly orientation-blind. Using this allocator, the skeleton's contribution over \corrhrp{} becomes $-0.024$, $-0.029$, $+0.002$ and $+0.011$ across the 4 windows, and the relative contribution of the edge orientations over \undirhrp{} is $+0.015$, $+0.006$, $-0.001$ and $-0.005$ for \semcovhrp{} and $+0.013$, $+0.003$, $+0.005$ and $-0.002$ for \toposemcovhrp{}. Note that these are point estimates and not formally tested.
 At the two shorter windows, the signs of the results under both skeleton-only allocators are the same, but at the two longer windows they differ: \undirhrp{} outperforms
-\skelhrp{} by $+0.008$ and $+0.019$ (though not significantly), which is why the orientation effect at the 378- and 504-day windows essentially disappears when compared to \undirhrp{}.
+\skelhrp{} by $+0.006$ and $+0.020$ (though not significantly), which is why the orientation effect at the 378- and 504-day windows disappears, or turns slightly negative, when compared to \undirhrp{}.
 Thus, the overall finding is that edge orientations yield a small positive improvement relative to the skeleton at the shorter estimation windows: their relative performance at the longer windows holds only against \skelhrp{}.
 
 \begin{figure}[tbp]
@@ -789,20 +790,20 @@ Thus, the overall finding is that edge orientations yield a small positive impro
     \cmidrule(lr){2-5}
     Contrast & 189 & 252 & 378 & 504 \\
     \midrule
-    skeleton: \skelhrp{} $-$ \corrhrp{} & $-0.019$ & $-0.028$ & $-0.003$ & $-0.008$ \\
-      & {\footnotesize(0.21)} & {\footnotesize(0.056)} & {\footnotesize(0.80)} & {\footnotesize(0.56)} \\
+    skeleton: \skelhrp{} $-$ \corrhrp{} & $-0.019$ & $-0.029$ & $-0.005$ & $-0.009$ \\
+      & {\footnotesize(0.18)} & {\footnotesize(0.039)} & {\footnotesize(0.70)} & {\footnotesize(0.46)} \\
     \addlinespace[2pt]
-    orientation (allocation step): \semcovhrp{} $-$ \skelhrp{} & $+0.015$ & $+0.011$ & $+0.009$ & $+0.021$ \\
-      & {\footnotesize(0.22)} & {\footnotesize(0.35)} & {\footnotesize(0.45)} & {\footnotesize(0.051)} \\
+    orientation (allocation step): \semcovhrp{} $-$ \skelhrp{} & $+0.010$ & $+0.006$ & $+0.005$ & $+0.016$ \\
+      & {\footnotesize(0.41)} & {\footnotesize(0.61)} & {\footnotesize(0.71)} & {\footnotesize(0.14)} \\
     \addlinespace[2pt]
-    orientation (both steps): \toposemcovhrp{} $-$ \skelhrp{} & $+0.016$ & $+0.007$ & $+0.015$ & $+0.024$ \\
-      & {\footnotesize(0.31)} & {\footnotesize(0.61)} & {\footnotesize(0.33)} & {\footnotesize(0.086)} \\
+    orientation (both steps): \toposemcovhrp{} $-$ \skelhrp{} & $+0.008$ & $+0.003$ & $+0.012$ & $+0.019$ \\
+      & {\footnotesize(0.62)} & {\footnotesize(0.86)} & {\footnotesize(0.49)} & {\footnotesize(0.18)} \\
     \midrule
-    total: \semcovhrp{} $-$ \corrhrp{} & $-0.004$ & $-0.017$ & $+0.006$ & $+0.013$ \\
-      & {\footnotesize(0.82)} & {\footnotesize(0.36)} & {\footnotesize(0.73)} & {\footnotesize(0.44)} \\
+    total: \semcovhrp{} $-$ \corrhrp{} & $-0.009$ & $-0.023$ & $+0.000$ & $+0.007$ \\
+      & {\footnotesize(0.63)} & {\footnotesize(0.20)} & {\footnotesize(1.00)} & {\footnotesize(0.69)} \\
     \addlinespace[2pt]
-    total: \toposemcovhrp{} $-$ \corrhrp{} & $-0.003$ & $-0.021$ & $+0.012$ & $+0.016$ \\
-      & {\footnotesize(0.87)} & {\footnotesize(0.25)} & {\footnotesize(0.50)} & {\footnotesize(0.33)} \\
+    total: \toposemcovhrp{} $-$ \corrhrp{} & $-0.011$ & $-0.027$ & $+0.007$ & $+0.010$ \\
+      & {\footnotesize(0.53)} & {\footnotesize(0.14)} & {\footnotesize(0.70)} & {\footnotesize(0.56)} \\
     \bottomrule
   \end{tabular}
   \floatnote{Bootstrap $p$-values in parentheses. Total effect $=$ skeleton effect $+$ orientation effect.}
@@ -828,7 +829,7 @@ Thus, the overall finding is that edge orientations yield a small positive impro
 \subsubsection{Drivers of the edge orientations' performance}
 \label{sec:orientation-role}
 
-\semcovhrp{} and \toposemcovhrp{} perform fairly evenly across estimation windows (with Sharpe ratios of $0.396$ to $0.413$ and $0.399$ to $0.419$, respectively). Figure~\ref{fig:gradient} shows that the orientations' marginal contribution (relative to \skelhrp{}) is positive at every window. 
+\semcovhrp{} and \toposemcovhrp{} perform fairly evenly across estimation windows (with Sharpe ratios of $0.624$ to $0.640$ and $0.625$ to $0.646$, respectively). Figure~\ref{fig:gradient} shows that the orientations' marginal contribution (relative to \skelhrp{}) is positive at every window. 
 This indicates that edge orientations partly counteract the graph skeleton's negative effect relative to the correlation baseline, but do not yield a performance gain in absolute terms.
 The edge orientations enter \semcovhrp{} only through the DAG's implied (SEM) covariance $\Sigma_{\mathrm{SEM}}$. This has two properties that are unrelated to the edge directions themselves but could nevertheless be driving the performance gain.
 First, the implied covariance is a structured estimator that has fewer parameters
@@ -838,18 +839,18 @@ Neither of these properties necessarily requires a graph. I therefore test wheth
 The first control, \lwhrp{} (see Table~\ref{tab:allocator-map}), applies Ledoit--Wolf shrinkage \cite{ledoitwolf2004} to the covariance matrix to see whether shrinkage drives the performance effect. 
 The second control, \dfhrp{}, uses a de-factored covariance for allocation, namely, the covariance of the residual from a regression of each asset's return on the average return across all 99 assets within the window. This regression removes the common market factor.
 
-I find that shrinkage does not reproduce the gain: the Ledoit--Wolf
-control has a lower performance than \skelhrp{} in every window ($\rsDlwSharpeWone$,
+I find that shrinkage reproduces little of the gain: the Ledoit--Wolf
+control ($\rsDlwSharpeWone$,
 $\rsDlwSharpe$, $\rsDlwSharpeWthree$, $\rsDlwSharpeWfive$ across the 4
-windows), and is outperformed by \semcovhrp{} (by between $+0.016$ and $+0.040$).
+windows) is slightly above \skelhrp{} at the two shorter windows ($+0.004$ and $+0.002$) and below it at the two longer ones, and is outperformed by \semcovhrp{} at every window (by between $+0.004$ and $+0.028$).
 However, the de-factoring control does reproduce the edge-orientation-aware allocator's performance gain. In all 4 windows, its performance
 ($\rsDdfSharpeWone$, $\rsDdfSharpe$, $\rsDdfSharpeWthree$,
-$\rsDdfSharpeWfive$) matches that of \semcovhrp{}, with the difference between the two being between $-0.011$ and $+0.001$.
+$\rsDdfSharpeWfive$) matches that of \semcovhrp{}, with the difference between the two being between $-0.009$ and $-0.004$ (the control is slightly ahead at every window).
 This indicates that the performance gain from using the implied, rather than sample,
 covariance is due to its assumption of independent shocks,
 which eliminates the common market factor, rather than to the edge
 directions themselves.
-However, reliable edge magnitudes are still necessary for the SEM. As discussed in the robustness checks below, edge-orientation-aware allocators that use VARLiNGAM graphs, whose edges are less reliable, show no systematic gain over the skeleton. The ridge-Granger graphs, whose edge magnitudes are incorrect, do not yield any consistent effect: \topohrp{} ($0.393$) exceeds \skelhrp{} ($0.386$) while \semcovhrp{} ($0.352$) scores below it.
+However, reliable edge magnitudes are still necessary for the SEM. As discussed in the robustness checks below, edge-orientation-aware allocators that use VARLiNGAM graphs, whose edges are less reliable, show no systematic gain over the skeleton. The ridge-Granger graphs, whose edge magnitudes are incorrect, do not yield any consistent effect: \topohrp{} ($0.620$) exceeds \skelhrp{} ($0.611$) while \semcovhrp{} ($0.564$) scores below it.
 
 \subsubsection{Drivers of the skeleton's performance}
 \label{sec:skeleton-role}
@@ -862,45 +863,45 @@ precision matrix by inverting a Ledoit--Wolf covariance (which shrinks sample co
 Note that, because the partial-correlation matrix is symmetric, each asset pair occupies
 two entries, whereas a DAG has one entry (edge) per pair. As a result, \pcorrhrp{} links half as many asset pairs as the DAG's skeleton, so it is possible that its sparsity is a driver of the difference reported below.
 I find that \pcorrhrp{} matches the performance of \skelhrp{}, the skeleton-only allocator, at all 4 windows. At 252 days, its Sharpe is $\rsDpcSharpe$,
-compared to \skelhrp{}'s $0.399$: the difference is insignificant ($+0.012$, $p=0.23$). 
+compared to \skelhrp{}'s $0.625$: the difference is insignificant ($+0.012$, $p=0.20$).
 At the other 3 windows, the
-differences between the two are $-0.020$ ($p=0.07$), $-0.005$ and $+0.007$ ($p \geq
-0.48$). 
-Both of these skeletal allocators underperform the correlation baseline: 
-the difference between \pcorrhrp{} and \corrhrp{} is $-0.039$ ($p=0.008$), $-0.016$, $-0.008$ and $-0.001$ across the 4
+differences between the two are $-0.020$ ($p=0.068$), $-0.009$ and $+0.003$ ($p \geq
+0.38$).
+Both of these skeletal allocators underperform the correlation baseline:
+the difference between \pcorrhrp{} and \corrhrp{} is $-0.039$ ($p=0.006$), $-0.017$, $-0.013$ and $-0.006$ across the 4
 windows. 
 Thus, I find that a partial-correlation network with the same number of entries as the DAG's skeleton replicates the performance of the latter, implying that the discovered graph itself adds nothing at the clustering step beyond what is provided by a generic sparse dependence network.
 
 \subsubsection{Robustness checks}
 \label{sec:robustness}
 
-I perform several robustness checks to ensure that my results are consistent with different choices of parameters. The first is the sparsity threshold $\tau$: any edge weight that is below this threshold is pruned from the graph. I try a range of values, $\tau\in\{0,0.01,0.05,0.10\}$, and find net annualised Sharpe essentially unchanged. \topohrp{}, the allocator that uses the DAG's topological order at HRP's ordering step, sees its Sharpe go from $0.399$ to $0.402$ at the strictest threshold, while the skeleton control goes from $0.399$ to $0.395$, dipping to $0.386$ at $\tau=0.05$ (Table~\ref{tab:tau}).
+I perform several robustness checks to ensure that my results are consistent with different choices of parameters. The first is the sparsity threshold $\tau$: any edge weight that is below this threshold is pruned from the graph. I try a range of values, $\tau\in\{0,0.01,0.05,0.10\}$, and find net annualised Sharpe essentially unchanged. \topohrp{}, the allocator that uses the DAG's topological order at HRP's ordering step, sees its Sharpe go from $0.627$ to $0.629$ at the strictest threshold, while the skeleton control goes from $0.625$ to $0.622$, dipping to $0.612$ at $\tau=0.05$ (Table~\ref{tab:tau}).
 The sweep did not cover \semcovhrp{}, the headline treatment, so its sensitivity to $\tau$ is untested, and I did not estimate the statistical significance of the differences above.
 
 I also check my results against different transaction costs.
 I find that the performance gain from the implied
-covariance at the allocation step, \semcovhrp{}$-$\skelhrp{}, is robust to different transaction costs. At the 504-day window, the gain moves from $+0.020$ to $+0.023$ ($0.3864$ against $0.3638$) as
+covariance at the allocation step, \semcovhrp{}$-$\skelhrp{}, is robust to different transaction costs. At the 504-day window, the gain moves from $+0.015$ to $+0.018$ ($0.615$ against $0.597$) as
 costs rise from 0 to 20\,bps (see Table~\ref{tab:cost}).
 This is because \semcovhrp{}'s one-way turnover ($0.089$ per rebalance) is less than the control's ($0.107$).
 By contrast, the gain at the ordering step erodes with cost at the 252-day window.
-\toposemcovhrp{}'s turnover ($0.140$ at 252 days) is the second highest in the family, behind \undirhrp{}'s ($0.145$). As a result, its performance gain over \skelhrp{} at 252 days decreases from $+0.008$ at zero cost to $+0.005$ at 20\,bps.
-Its gain at the 504-day window ($+0.024$ to $+0.022$) is robust to different transaction cost values.
+\toposemcovhrp{}'s turnover ($0.140$ at 252 days) is the second highest in the family, behind \undirhrp{}'s ($0.145$). As a result, its performance gain over \skelhrp{} at 252 days decreases from $+0.004$ at zero cost to under $+0.001$ at 20\,bps.
+Its gain at the 504-day window ($+0.019$ to $+0.017$) is robust to different transaction cost values.
 
 I also use different causal discovery methods, as mentioned.
 Using graphs generated by VARLiNGAM, the edge orientations give no systematic gain (6 of 12 comparisons are
-positive, with a mean of $0.000$; see Figures~\ref{fig:forest} and \ref{fig:gradient}).
+positive, with a mean of $+0.001$; see Figures~\ref{fig:forest} and \ref{fig:gradient}).
 This shows that the performance decomposition is not agnostic to the causal discovery method.
 VARLiNGAM's weakness is likely due to the fact that its unpruned contemporaneous matrix gets saturated with spurious edges, with a density of $32\%$ against DYNOTEARS' roughly $6$--$7\%$ (see Section~\ref{sec:asset-graph}), so the edge directions are not as informative.
 
 I also use a ridge-Granger graph as a control on edge magnitudes.
 DYNOTEARS graphs provide both the direction of each edge and its fitted magnitude, so the orientation gain cannot be attributed cleanly to one of the two. The ridge-Granger control preserves the ordering while degrading the magnitudes.
-With its graphs, causal-ordered bisection is essentially unchanged (\topohrp{} $=0.393$ against DYNOTEARS' $0.399$), while \semcovhrp{} falls to $0.352$ (a gap of $-0.058$ against its DYNOTEARS value, $p=0.13$).
+With its graphs, causal-ordered bisection is essentially unchanged (\topohrp{} $=0.620$ against DYNOTEARS' $0.627$), while \semcovhrp{} falls to $0.564$ (a gap of $-0.067$ against its DYNOTEARS value, $p=0.076$).
 The orientation contribution therefore depends on reliably estimated edge magnitudes that can propagate shocks, not on the directions alone.
 
 The final robustness check uses a different hierarchical allocator, HERC \cite{raffinot2018herc}, to test the proposition of Section~\ref{sec:symm} that any hierarchical allocator clustering on a symmetric matrix loses orientation information.
 HERC shares HRP's clustering step and cluster variance measure, but splits assets by following the topology of the dendrogram rather than bisecting the leaf ordering, which tends to concentrate weights.
 The three HERC cells mirror the decomposition's three HRP anchors: \corrherc{}, \skelherc{} and \semcovherc{} (Table~\ref{tab:allocator-map}).
-The signs of both components generalise: under HERC the orientations add at every window and the skeleton costs at every window, as under HRP, but the sizes are larger and none of the contrasts is significant (Appendix~\ref{app:tables}). The size of the decomposition therefore depends on the allocator.
+The signs of both components generalise: under HERC the orientations add at every window and the skeleton costs at every window, as under HRP, but the sizes are larger. Only the skeleton contrast at 189 days reaches $p<0.05$, before any correction for the search (Appendix~\ref{app:tables}). The size of the decomposition therefore depends on the allocator.
 All 12 HERC configurations count towards \rsNtrials\ but are in neither SPA family.
 
 \subsection{Multiplicity-aware inference}
@@ -909,7 +910,7 @@ All 12 HERC configurations count towards \rsNtrials\ but are in neither SPA fami
 My statistical testing has to address the multiple-comparisons problem: the possibility that the best-performing configurations arise by chance out of the numerous trials I run.
 
 The Probabilistic Sharpe ratios, which give the probability that each allocator's true Sharpe exceeds zero given the sample's skewness, kurtosis and length, are high (at 252 days, $\rsCorrPSR$ for \corrhrp{}, $\rsVprimePSR$ for \skelhrp{} and $\rsDonePSR$ for \semcovhrp{}), so non-normality does not threaten the sign of any level.
-The Deflated Sharpe ratio accounts for selection bias: it compares each Sharpe ratio against the best that would be expected from \rsNtrials\ trials with a true Sharpe of zero, and reports the probability that the true Sharpe is above zero after that search; the conventional bar is $0.95$. No configuration reaches it. \corrhrp{} at the 252-day window is among the highest DSR values ($\rsCorrDSR$), and the spread between the best configuration and this baseline is under $0.02$, so the DSR speaks to the individual levels and does not rank the allocators.
+The Deflated Sharpe ratio accounts for selection bias: it compares each Sharpe ratio against the best that would be expected from \rsNtrials\ trials with a true Sharpe of zero, and reports the probability that the true Sharpe is above zero after that search; the conventional bar is $0.95$. All but 3 of the \rsNtrials\ configurations clear it; the exceptions are \skelherc{} at 189 and 252 days and \semcovherc{} at 252 days. \corrhrp{} at the 252-day window is among the highest DSR values ($\rsCorrDSR$), and the spread between the best configuration and this baseline is under $0.01$, so the DSR shows that the Sharpe ratios are positive after the search, but it does not rank the allocators.
 
 To allow for comparisons over a family of allocators, I use Hansen's SPA test.
 The null hypothesis is that no allocator in the family outperforms the baseline, and the test accounts for the fact that the best-performing member was chosen from the family.
@@ -936,16 +937,19 @@ I ran the narrowed tests after having obtained the results from the full sets of
     (ii) vs \skelhrp{} & narrowed & $\rsSpaDirWone$ & $\rsSpaDirWtwo$ & $\rsSpaDirWthree$ & $\rsSpaDirWfive$ & $\rsSpaDirPooled$ \\
     \bottomrule
   \end{tabular}
-  \floatnote{(i) denotes the larger family of all causal allocators, tested against \corrhrp{}. (ii) denotes the smaller family of only the edge-orientation-aware allocators, tested against \skelhrp{}. ``Pooled'' denotes SPA tests where the candidate set is the union of the family's allocators at all 4 windows against the baseline at the 252-day window. This accounts for both the strategy search and the window search. None of the entries reaches $p<0.05$.}
+  \floatnote{(i) denotes the larger family of all causal allocators, tested against \corrhrp{}. (ii) denotes the smaller family of only the edge-orientation-aware allocators, tested against \skelhrp{}. ``Pooled'' denotes SPA tests where the candidate set is the union of the family's allocators at all 4 windows against the baseline at the 252-day window. This accounts for both the strategy search and the window search. The test's loss is the negative daily return, so it compares mean returns, not Sharpe ratios. Every full-set entry below $0.05$ rises above $0.20$ when \structrp{} is removed from the candidates.}
 \end{table}
 
-Over the full set of allocators, the null hypothesis is not rejected at any window for either of the two families.
-Over the narrowed sets of allocators (the allocators that cover the two possible entry points of causal graphs into HRP), it is not rejected either. The first family never comes close ($p \geq \rsSpaSkelWfive$), which is what the sign counts of Section~\ref{sec:graph-vs-correlation} lead one to expect. The second family comes closest at the 504-day window ($p=\rsSpaDirWfive$), where the pairwise orientation effect also peaks.
+Over the full set of allocators, the null hypothesis is rejected at the $5\%$ level for the first family at the 189-, 378- and 504-day windows, but not at 252 days or when the windows are pooled. For the second family it is rejected at every window and when the windows are pooled.
+A single allocator causes each of these rejections. When I rerun the full-set tests with \structrp{} removed from the candidates and nothing else changed, every $p$-value rises above $0.20$, for both families, at every window and pooled. Removing \coanchrp{} instead changes none of them by more than $0.001$.
+\structrp{} does not earn a higher Sharpe ratio than the baselines. It earns a higher mean return by taking more risk: at 252 days, on DYNOTEARS graphs, its annualised mean daily return is $11.4\%$ against \corrhrp{}'s $10.6\%$, but its volatility is $17.7\%$ against $16.3\%$, and its Sharpe ratio is $0.647$ against $0.654$. Across both discovery methods and all 4 windows, its Sharpe ratio differs from \corrhrp{}'s by between $-0.007$ and $+0.024$ ($p \geq 0.37$), and from \skelhrp{}'s by between $+0.019$ and $+0.034$ on DYNOTEARS graphs ($p \geq 0.17$).
+Because the SPA test compares mean returns (Section~\ref{sec:measurement}), an allocator that out-returns the baseline by bearing more volatility can make it reject without any gain in risk-adjusted terms. Under the original compounding, which penalised volatile portfolios the most (Section~\ref{sec:caveats}), the same tests rejected nothing.
+Over the narrowed sets of allocators (the allocators that cover the two possible entry points of causal graphs into HRP), which do not contain \structrp{}, the null hypothesis is not rejected at any window. The first family never comes close ($p \geq \rsSpaSkelWfive$), which is what the sign counts of Section~\ref{sec:graph-vs-correlation} lead one to expect. The second family comes closest at the 504-day window ($p=\rsSpaDirWfive$), where the pairwise orientation effect also peaks.
 The results in the pooled column show that, once the search across windows is accounted for as well, the $p$-values are $\rsSpaSkelPooled$ for the narrowed
 causal family and $\rsSpaDirPooled$ for the narrowed orientation family.
 
-Finally, the $90\%$ Model Confidence Set, the smallest set of strategies that contains the best one at the given confidence level, retains \rsMcsSize\ of the \rsMcsUniverse\ 252-day strategies and excludes only Hierarchical Sensitivity Parity as published (Appendix~\ref{app:hsp}).
-With this many highly correlated variants, whose Sharpe ratios span $0.35$--$0.43$, the MCS cannot rank the family or separate treatments from controls.
+Finally, the $90\%$ Model Confidence Set, the smallest set of strategies that contains the best one at the given confidence level, retains all \rsMcsUniverse\ of the 252-day strategies it is given, including my implementation of Hierarchical Sensitivity Parity (Appendix~\ref{app:hsp}).
+With this many highly correlated variants, whose Sharpe ratios span $0.56$--$0.65$, the MCS cannot rank the family or separate treatments from controls.
 
 \subsection{Out-of-sample testing}
 \label{sec:oos}
@@ -953,12 +957,12 @@ With this many highly correlated variants, whose Sharpe ratios span $0.35$--$0.4
 To verify whether the in-sample results of the decomposition generalise, I run the same
 DYNOTEARS allocators, and compare them to \corrhrp{}, on out-of-sample data: 19 rebalances from January 2025 to August 2026. 
 I take price data from Yahoo Finance, as CRSP daily data ends on 2024-12-31. 
-I find that the performance impact of the edge-orientation-aware allocators over the skeleton allocators is positive at all 4 windows for both \semcovhrp{} and for \toposemcovhrp{} (though at 189 days \toposemcovhrp{}'s orientation gain is only $+0.002$).
-The total effect of the edge-orientation-aware allocators over \corrhrp{} is positive out of sample, from $+0.096$ to $+0.142$. This contrasts with the in-sample results that are statistically indistinguishable from zero at every window ($-0.017$ to $+0.013$, Table~\ref{tab:decomp}). This positive out-of-sample result is driven by the skeleton yielding a positive impact: in-sample, it had a negative effect relative to \corrhrp{}, but on this out-of-sample data, its effect is positive at 3 of the 4 windows (and is $-0.009$ at the 378-day window).
+I find that the performance impact of the edge-orientation-aware allocators over the skeleton allocators is positive at all 4 windows for \semcovhrp{}, and at 3 of the 4 for \toposemcovhrp{} (at 189 days its orientation effect is $-0.004$).
+The total effect of \semcovhrp{} over \corrhrp{} is positive out of sample, from $+0.086$ to $+0.130$. This contrasts with the in-sample results that are statistically indistinguishable from zero at every window ($-0.023$ to $+0.007$, Table~\ref{tab:decomp}). This positive out-of-sample result is driven by the skeleton yielding a positive impact: in-sample, it had a negative effect relative to \corrhrp{}, but on this out-of-sample data, its effect is positive at 3 of the 4 windows (and is $-0.014$ at the 378-day window).
 Thus, the skeleton's sign reversed out of sample, so its effect on performance is not stable across time.
 The full out-of-sample results are located in Table~\ref{tab:oos}.
-At the three longer estimation windows, the difference between the edge-orientation-aware allocators that use the DAG-implied covariance and the de-factored control (which clusters on the discovered causal skeleton, but uses a covariance built without the graph) matches the in-sample results: their Sharpe ratios are within $0.006$ of each other. 
-However, at 189 days, \semcovhrp{} falls $0.090$ below the control, outside the in-sample band of roughly $\pm0.01$.
+At the three longer estimation windows, the difference between the edge-orientation-aware allocators that use the DAG-implied covariance and the de-factored control (which clusters on the discovered causal skeleton, but uses a covariance built without the graph) matches the in-sample results: their Sharpe ratios are within $0.009$ of each other.
+However, at 189 days, \semcovhrp{} falls $0.085$ below the control, outside the in-sample band of roughly $\pm0.01$.
 Note that, because the standard errors are too large on this small unseen sample, the point estimates above are sign checks rather than definitive.
 
 \begin{table}[t]
@@ -1003,11 +1007,11 @@ The small effect sizes relative to the standard errors indicate the study's lack
 At $5\%$ size and $80\%$ power, the one-sided minimum detectable effects
 are ${\approx}\,\rsContrastMDETotal$ and
 ${\approx}\,\rsContrastMDEOrient$ net Sharpe respectively.
-These minimum detectable effects are much larger than the observed orientation gains of $+0.009$ to $+0.021$ and skeleton costs of $-0.003$ to $-0.028$.
-By the same token, none of the DYNOTEARS decomposition contrasts reaches conventional significance: the smallest $p$-value among the 12 orientation differences is $0.051$, which is approximately what multiplicity would predict under the null hypothesis anyway.
-Some contrasts outside that set do reach $p<0.05$, but only prior to correcting for the search. Under VARLiNGAM, \skelhrp{}$-$\corrhrp{} at 189 and 252 days ($-0.035$ and $-0.033$, both $p=0.032$), \semcovhrp{}$-$\corrhrp{} at 189 and 252 days ($-0.071$, $p=0.036$, and $-0.042$, $p=0.046$), \toposemcovhrp{}$-$\corrhrp{} at 252 days ($-0.041$, $p=0.041$), and \coanchrp{}$-$\skelhrp{} at 504 days ($+0.030$, $p=0.012$) do. Under DYNOTEARS, so do the two contrasts involving the partial-correlation control: \pcorrhrp{}$-$\corrhrp{} at 189 days ($-0.039$, $p=0.008$) and \semcovhrp{}$-$\pcorrhrp{} at 189 days ($+0.035$, $p=0.017$). However, these are uncorrected $p$-values selected from a search over \rsNtrials\ configurations; the family-wise tests (Table~\ref{tab:spa}) reject nothing.
+These minimum detectable effects are larger than the observed orientation gains of $+0.005$ to $+0.016$ and skeleton costs of $-0.005$ to $-0.029$.
+By the same token, only one of the 20 DYNOTEARS contrasts in Table~\ref{tab:decomp} reaches conventional significance, the skeleton contrast at 252 days ($p=0.039$), which is approximately what multiplicity would predict under the null hypothesis anyway. The smallest $p$-value among the 12 orientation differences is $0.135$.
+Some contrasts outside that set also reach $p<0.05$, but only prior to correcting for the search. Under VARLiNGAM, \skelhrp{}$-$\corrhrp{} at 189 and 252 days ($-0.035$, $p=0.022$, and $-0.034$, $p=0.027$), \semcovhrp{}$-$\corrhrp{} at 189 and 252 days ($-0.065$, $p=0.035$, and $-0.044$, $p=0.031$), \toposemcovhrp{}$-$\corrhrp{} at 252 days ($-0.045$, $p=0.023$), \structrp{}$-$\skelhrp{} at 189 days ($+0.056$, $p=0.045$) and \coanchrp{}$-$\skelhrp{} at 504 days ($+0.034$, $p=0.008$) do. Under DYNOTEARS, so do the two contrasts involving the partial-correlation control at 189 days, \pcorrhrp{}$-$\corrhrp{} ($-0.039$, $p=0.006$) and \semcovhrp{}$-$\pcorrhrp{} ($+0.030$, $p=0.031$), and the HERC skeleton contrast at 189 days ($-0.341$, $p=0.017$). So do \structrp{} on ridge-Granger graphs against \structrp{} on DYNOTEARS graphs at 252 days ($-0.056$, $p=0.031$) and, in the first phase, \skelhrp{} against HSP at 252 days ($+0.020$, $p=0.028$). However, these are uncorrected $p$-values selected from a search over \rsNtrials\ configurations. Of the family-wise tests (Table~\ref{tab:spa}), only the full-family SPA tests reject, and they do so because of \structrp{}'s higher mean return, not because of any of these contrasts (Section~\ref{sec:multiplicity}).
 Rather than significance testing across different contrasts to establish an orientation effect, therefore, the main evidence for the existence of an orientation effect is the fact that there is a consistent positive contribution across windows and
-treatments (Section~\ref{sec:decomposition}).
+treatments: 11 of the 12 DYNOTEARS orientation contrasts are positive (Section~\ref{sec:decomposition}).
 
 The second threat is that some of the design choices of my research were influenced by earlier results I had obtained.
 The research question itself was informed by initial research that used Hierarchical Sensitivity Parity \cite{rodriguez2023hsp} (Section~\ref{sec:hierarchical-allocation}) as a baseline.
@@ -1020,15 +1024,22 @@ The final design choice that was influenced by my earlier results is the family 
 Initially, I planned to test a family of 7 graph-consuming allocators. I then created a narrowed family to the 5 allocators after seeing the results of that larger family: it is the results of this narrowed family that I focus on in this section. The motivation for this narrower family is that it specifically covers the allocators where the causal graph enters HRP's two entry points. The two excluded allocators take in the graph elsewhere, and so are not directly relevant to the ablation design. Both are edge-orientation-aware allocators (Table~\ref{tab:allocator-map}): \structrp{} replaces the hierarchy with risk parity over structural shocks; \coanchrp{} constructs the clustering distance using shared upstream ancestry. 
 Because this narrowing was post hoc, results from testing the 5-allocator family are indicative rather than definitive; the full 7-allocator family remains the primary SPA test.
 Both families' SPA $p$-values are recorded in Table~\ref{tab:spa}.
-The null hypothesis is never rejected for the full (7-allocator) family, nor for the narrowed family.
-The results from the 2 allocators that were excluded from the narrowed family are directionally consistent with the rest of the allocators: they underperform the baseline in 12 of their 16 configurations, across both discovery methods and all 4 windows, by $-0.035$ to $+0.011$ net Sharpe. This is evidence that I did not drop allocators on the basis of their results alone.
+The null hypothesis is never rejected for the narrowed family. It is rejected for the full (7-allocator) family at most windows, because of \structrp{} (Section~\ref{sec:multiplicity}).
+I chose the narrowed family on the results of the first version of this paper, in which the 2 excluded allocators underperformed the baseline in 12 of their 16 configurations, across both discovery methods and all 4 windows. With the corrected compounding described below, they underperform it in 7 of the 16, by $-0.030$ to $+0.024$ net Sharpe, and \structrp{} has the highest net Sharpe of any graph-fed allocator at every window under both discovery methods. The narrowing therefore now removes the strongest graph-fed allocator, and with it the cause of the full-family SPA rejections. This is a further reason to keep the full family as the primary SPA test.
 Separately, I realised a potential objection lay in the notion that $\Sigma_{\mathrm{SEM}}$'s gain might be unrelated to causal direction, given that it also acts like shrinkage and assumes independent shocks and so de-factors assets. I therefore added the two mechanism controls discussed in Section~\ref{sec:orientation-role}.
 I count them among the \rsNtrials\ configurations.
 
-While all of the above changes were deliberate, one of my changes was a correction of an error I had made.
-Initially, every allocator that conducts hierarchical clustering (including the \corrhrp{} baseline) projected its distance matrix onto the nearest positive semi-definite matrix before clustering. This step was an error that was inherited from the code from the first phase of my research; the projection collapsed the baseline's dendrogram into a list that was ordered based on a single scalar per asset.
-Correcting this mistake raised \corrhrp{}'s net Sharpe by $+0.020$ to $+0.046$, while moving \skelhrp{} and \semcovhrp{} by a maximum of $0.005$. This turned my initial finding, that there was a performance gain from using the graph, into the null result I now report.
+While all of the above changes were deliberate, three of my changes corrected errors I had made.
+The first came before the first version of this paper.
+Initially, every second-phase allocator that conducts hierarchical clustering (including the \corrhrp{} baseline), and the first-phase asset-graph allocator, projected its distance matrix onto the nearest positive semi-definite matrix before clustering; the HSP variants did not. This step was an error that was inherited from the code from the first phase of my research; the projection collapsed the baseline's dendrogram into a list that was ordered based on a single scalar per asset.
+Correcting this mistake raised \corrhrp{}'s net Sharpe by $+0.020$ to $+0.046$, while moving \skelhrp{} and \semcovhrp{} by a maximum of $0.005$ (all measured with the original return compounding described below). This turned my initial finding, that there was a performance gain from using the graph, into the null result I now report.
 Note that the runs I conducted prior to this correction were the same configurations as I currently run, and did not consist of separate configurations. As a result, they do not add anything to the number of trials, \rsNtrials, so do not affect the Deflated Sharpe ratio or the SPA tests.
+
+The other two corrections came after the first version of this paper, whose code and results remain available (Appendix~\ref{app:repro}).
+First, the backtest compounded daily log returns as if they were simple returns. This understates each portfolio's return by roughly half the average variance of its holdings, so it understated every Sharpe ratio, and more so for portfolios of volatile assets.
+Compounding simple returns instead (Section~\ref{sec:measurement}) raises every net Sharpe ratio in the study by between $+0.20$ and $+0.29$. It moves the contrasts of Table~\ref{tab:decomp} by at most $0.008$ and changes none of their signs, but it moves \structrp{} against \skelhrp{} by up to $+0.037$. It changes three results: the full-family SPA tests now reject (Section~\ref{sec:multiplicity}), almost every configuration now clears the Deflated Sharpe ratio's bar, and the two allocators excluded from the narrowed family no longer underperform the baseline.
+Second, my implementation of HSP did not follow the clustering step of the published algorithm \cite[Algorithm~1]{rodriguez2023hsp}, which projects the matrix of distances between the assets' sensitivity vectors onto the nearest positive-definite matrix and then applies single linkage to the rows of the projected matrix. I had applied single linkage to the distances directly. I now follow the published step. Under the original compounding, this raises standard HSP's net Sharpe from $0.371$ to $0.379$ at 252 days and from $0.370$ to $0.380$ at 504 days. It changes only the HSP variants of Appendix~\ref{app:hsp}.
+Neither correction changes the set of configurations, so \rsNtrials\ is unchanged.
 
 The third threat is the fact that I conducted this research on a very specific set of assets: an approximated version of the S\&P~100, using long-only allocation. I have not tested whether these results generalise to other asset classes. In addition, as mentioned in Section~\ref{sec:data}, my list of assets has selection bias, though this does not affect pairwise comparisons between allocators.
 
@@ -1044,8 +1055,8 @@ In any case, as all the allocators receive the same graph, the performance decom
 One other caveat is the fact that my results are method-dependent, as the performance gain from edge orientations only exists under DYNOTEARS graphs. I therefore can only say that the orientation gain is specific to DYNOTEARS' contemporaneous structure, not make a broader claim about causal edge orientations being useful for portfolio allocation in general; and the de-factored control shows that even this gain cannot be attributed to edge direction itself.
 
 
-Overall, the results are null. Replacing the correlation matrix in a hierarchical allocator with a DYNOTEARS graph does not improve performance at any estimation window: the total is within noise of zero everywhere, with negative point estimates at the two shorter windows and positive ones at the two longer, none of them significant. The graph's skeleton costs performance at every window, most at the 1-year window, and the edge orientations recover a comparable amount at every window, most at the 2-year window.
-The point estimates of the two components have consistent signs across the estimation windows, but no contrast is significant after correcting for the search over allocators, whether or not the search over windows is also accounted for.
+Overall, the results are null. Replacing the correlation matrix in a hierarchical allocator with a DYNOTEARS graph does not improve performance at any estimation window: the total is within noise of zero everywhere, with negative point estimates at the two shorter windows and zero or positive ones at the two longer, none of them significant. The graph's skeleton costs performance at every window, most at the 1-year window, and the edge orientations recover part of that cost at the two shorter windows and all of it at the two longer ones, most at the 2-year window.
+The point estimates of the two components have consistent signs across the estimation windows, but no Sharpe-ratio contrast is significant after correcting for the search over allocators, whether or not the search over windows is also accounted for. The full-family SPA tests reject only because \structrp{} earns a higher mean return by taking more risk.
 At the allocation step, a de-factored covariance (which does not use edge direction information) replicates the edge orientations' gain. This implies that the recovery seen in the edge-orientation-aware allocators cannot be attributed to the edge direction itself. Also, the recovery is only observed for the edge-orientation-aware allocators that use DYNOTEARS as a causal discovery method, not VARLiNGAM.
 
 \section{Conclusion}
@@ -1065,27 +1076,27 @@ The ablation of Section~\ref{sec:ablation-design} answers all three of the above
 I conduct in Section~\ref{chap:evaluation} quantifies the results.
 
 I find that replacing the correlation matrix with a causal graph does not improve
-performance at any estimation window. Within this net-zero effect, the graph's skeleton has a negative performance effect, while the edge orientations offset this with a positive effect. None of the comparisons I conduct are statistically significant after correcting for the search over allocator configurations. I also find that the two decomposed performance effects do not even require a graph: a graph-free sparse network reproduces the skeleton's effect, while a direction-free de-factored covariance reproduces the edge orientation's effect.
+performance at any estimation window. Within this net-zero effect, the graph's skeleton has a negative performance effect, while the edge orientations offset part or all of this with a positive effect. None of the Sharpe-ratio comparisons I conduct are statistically significant after correcting for the search over allocator configurations. I also find that the two decomposed performance effects do not even require a graph: a graph-free sparse network reproduces the skeleton's effect, while a direction-free de-factored covariance reproduces the edge orientation's effect.
 I summarise the key results below:
 
 \begin{enumerate}[itemsep=2pt]
   \item Using causal graphs yields no improvement over correlation matrices. 
-        The DYNOTEARS graph has a relative effect of $-0.017$ to $+0.013$ net Sharpe
-        (\semcovhrp{} $-$ \corrhrp{}) across the 4 windows, with none of those differences being significant ($p \geq 0.36$).
-        Hansen's SPA test does not reject at any window, nor when the windows are pooled (Table~\ref{tab:spa}). The $90\%$ Model Confidence Set similarly does not reject its null hypothesis. Thus the answer to the main research question is no.
-  \item The performance decomposition of the graph-fed allocators is consistent across windows, with the skeleton's effect being negative and the edge orientations' contribution being positive (at least when compared to \skelhrp{}) at every window. The two effects are of similar size, so they offset each other and the total effect is near zero. In any case, both components' effect sizes are below the minimum detectable effect (approximately \rsContrastMDEOrient{} Sharpe for the comparison between edge-orientation-aware and skeleton-only allocators), so effects below that threshold cannot be detected (Section~\ref{sec:caveats}). The same signs of the performance effects of both aspects of the graph are also observed under HERC.
+        The DYNOTEARS graph has a relative effect of $-0.023$ to $+0.007$ net Sharpe
+        (\semcovhrp{} $-$ \corrhrp{}) across the 4 windows, with none of those differences being significant ($p \geq 0.19$).
+        Over the narrowed family, Hansen's SPA test does not reject at any window, nor when the windows are pooled (Table~\ref{tab:spa}). Over the full family it rejects at most windows, but only because \structrp{} earns a higher mean return by taking more risk; its Sharpe ratio does not differ significantly from \corrhrp{}'s at any window ($p \geq 0.37$). The $90\%$ Model Confidence Set retains every strategy it is given. Thus the answer to the main research question is no.
+  \item The performance decomposition of the graph-fed allocators is consistent across windows, with the skeleton's effect being negative and the edge orientations' contribution being positive (at least when compared to \skelhrp{}) at every window. The orientations offset part of the skeleton's effect at the two shorter windows and all of it at the two longer windows, so the total effect is near zero. In any case, both components' effect sizes are below the minimum detectable effect (approximately \rsContrastMDEOrient{} Sharpe for the comparison between edge-orientation-aware and skeleton-only allocators), so effects below that threshold cannot be detected (Section~\ref{sec:caveats}). The same signs of the performance effects of both aspects of the graph are also observed under HERC.
   \item The negative performance effect of the skeleton does not require a discovered graph: a similarly dense
         partial-correlation network, built
         without discovery, reproduces the skeleton's negative performance compared to \corrhrp{} at
-        every window ($p \geq 0.07$ for the difference). Thus, the discovered causal graph adds no additional information at the clustering 
+        every window ($p \geq 0.068$ for the difference). Thus, the discovered causal graph adds no additional information at the clustering
         step that is not already contained in a generic sparse dependence network (Section~\ref{sec:skeleton-role}). This answers the first
         sub-question.
   \item The performance effect of using edge orientations is due to the removal of the common market factor, rather than directional information or shrinkage: a de-factored covariance, built without a graph, reproduces the
-        effect at every window (residual $-0.011$ to $+0.001$) (Section~\ref{sec:orientation-role}). 
+        effect at every window (residual $-0.009$ to $-0.004$) (Section~\ref{sec:orientation-role}).
         Note that the edge orientations from VARLiNGAM graphs do not yield a performance improvement, instead clustering around zero. Using ridge-Granger graphs does not have a meaningful effect on the performance of the ordering-only allocator, while \semcovhrp{} falls, indicating that SEM-implied covariance requires reliable edge magnitudes, and not just directional information alone. This answers the second
         sub-question.
   \item In out-of-sample testing (January 2025 to August 2026, 19 rebalances,
-        Section~\ref{sec:oos}), the effect of the edge orientations over the skeleton and the total effect of causal graphs over \corrhrp{} were positive.
+        Section~\ref{sec:oos}), the effect of the edge orientations over the skeleton and the total effect of causal graphs over \corrhrp{} were positive for \semcovhrp{} at every window.
 \end{enumerate}
 
 My findings align with the broadly mixed picture from prior work in Section~\ref{chap:background} on the application of causal networks to portfolio allocation.
@@ -1125,7 +1136,7 @@ In Section~\ref{sec:challenges}, I set out three challenges, as well as three co
         Over 4 estimation windows, I find that the causal graph yields no
         total gain over the correlation matrix in hierarchical allocation. The skeleton alone reduces performance relative to the
         correlation matrix, while the edge orientations
-        recover this negative performance. None of the comparisons are significant after accounting for the search over allocators. The
+        recover part or all of this negative performance. None of the Sharpe-ratio comparisons are significant after accounting for the search over allocators. The
         mechanism controls I examine indicate that the performance effect attributed to the edge-orientation-aware allocators is due to the removal of the common market factor rather than edge direction, and also that a sparse network built without any causal discovery reproduces the skeleton's negative performance effect.
 \end{itemize}
 
@@ -1134,8 +1145,8 @@ In Section~\ref{sec:challenges}, I set out three challenges, as well as three co
 
 There are naturally several limitations of this work.
 First, the performance effects from the skeleton and orientation components are worth at most $0.03$ Sharpe. 
-This is close to the minimum detectable effect at this sample size: at 80\% power, these are ${\approx}\,\rsContrastMDETotal$ (total) and ${\approx}\,\rsContrastMDEOrient$ (orientation) net Sharpe, approximately twice the observed effects (see Section~\ref{sec:caveats}).
-The result is also not significant after correcting for the search over different allocators, over either the full or the narrowed family, at any estimation window (or once the windows are pooled).
+This is below the minimum detectable effect at this sample size: at 80\% power, these are ${\approx}\,\rsContrastMDETotal$ (total) and ${\approx}\,\rsContrastMDEOrient$ (orientation) net Sharpe, larger than every observed effect (see Section~\ref{sec:caveats}).
+The result is also not significant after correcting for the search over different allocators, at any estimation window (or once the windows are pooled). The one exception, the full-family SPA test, compares mean returns rather than Sharpe ratios, and its rejections come from a single allocator that takes more risk.
 Second, the positive effect from using edge-orientation-aware allocators is only present with DYNOTEARS as the causal discovery method, so it seems to be more a result of DYNOTEARS' contemporaneous structure rather than of edge orientations from causal DAGs in general.
 Also, the de-factored control shows that the performance gain from using edge orientations in the allocation step can be achieved without the need for a graph, and similarly, the partial-correlation control shows that the graph's skeleton's impact on performance is mirrored by a graph-free sparse network.
 Third, my research only covers long-only US large-cap equities; my findings may not generalise to other assets.
@@ -1146,9 +1157,9 @@ Fifth, the SEM is only built from the asset block, relegating the impact of the 
 Sixth, earlier results influenced three aspects of my research. The research
 question itself was informed by the results of the first phase (the
 HSP research). I also increased the number of estimation windows from 2 to 4 partway through the study. I also narrowed the family tested by SPA from the full 7 allocators to 5 after obtaining the results (Section~\ref{sec:caveats}). I do state these influences above, and the DSR corrects for the fact that I searched over \rsNtrials\ configurations in total. 
-Seventh, at the two longer windows, there is a difference in net Sharpe between the two orientation-blind controls: \undirhrp{} $-$ \skelhrp{} $= +0.008$ at the 378-day window, $p=0.47$, and $= +0.019$ at the 504-day window, $p=0.072$. 
+Seventh, at the two longer windows, there is a difference in net Sharpe between the two orientation-blind controls: \undirhrp{} $-$ \skelhrp{} $= +0.006$ at the 378-day window, $p=0.56$, and $= +0.020$ at the 504-day window, $p=0.066$.
 As a result, there is additional estimator uncertainty at the 378- and 504-day
-windows. Against \undirhrp{}, the orientation contribution at those windows is close to zero, while the edge orientations' gain relative to the \skelhrp{} control is the largest in the decomposition at the 504-day window. 
+windows. Against \undirhrp{}, the orientation contribution at those windows is close to zero or slightly negative, while the edge orientations' gain relative to the \skelhrp{} control is the largest in the decomposition at the 504-day window.
 Eighth, I have not examined whether the discovered edges persist between monthly rebalances.
 Given that the DAG-fitting is deterministic and many of the aggregate metrics are stable, I believe it is likely that the graph itself is temporally stable, but I do not properly examine this by using, for example, an edge-overlap measure.
 Ninth, I did not address the risk that, even on standardised data, DYNOTEARS may simply
@@ -1219,8 +1230,8 @@ each of them in the text.
 The net annualised Sharpe ratios of all configurations evaluated as part of the ablation design are shown in 
 Table~\ref{tab:matrix-full}. The table also includes the ancillary results, such as those of the two allocators that are excluded from
 the narrowed 5-allocator family, \structrp{} and \coanchrp{}. 
-Indeed, out of all of the VARLiNGAM-fed allocators, \coanchrp{} at the 252- and 378-day windows ($0.418$ and $0.419$) is the highest.
-I include both of these allocators' configuration counts in the total count of \rsNtrials\ configurations, and they also feature in the wider family that I run the SPA test over.
+Indeed, \structrp{} has the highest net Sharpe of any graph-fed allocator at every window under both discovery methods ($0.638$ to $0.658$), and \coanchrp{} has the second highest under VARLiNGAM at every window.
+I include both of these allocators' configuration counts in the total count of \rsNtrials\ configurations, and they also feature in the wider family that I run the SPA test over, where \structrp{} causes every rejection (Section~\ref{sec:multiplicity}).
 As mentioned, the ridge-Granger control has a limited scope, covering only a select few allocators: \skelhrp{} for the skeleton, \semcovhrp{} for the magnitudes, \topohrp{} for the ordering, and \structrp{} for the SEM-implied covariance.
 It is also only used at the 252-day window; as mentioned, I use it simply to separate the effect of causal ordering from edge magnitudes, rather than as another full discovery allocator.
 
@@ -1249,20 +1260,20 @@ All three mechanism controls are included in the \rsNtrials-configuration count.
     \pcorrhrp{}  & graph-free, density-matched & $\rsDpcSharpeWone$ & $\rsDpcSharpe$ & $\rsDpcSharpeWthree$ & $\rsDpcSharpeWfive$ \\
     \midrule
     \multicolumn{6}{l}{\emph{HERC arm (Section~\ref{sec:robustness})}} \\
-    \corrherc{}   & baseline           & 0.454 & 0.410 & 0.345 & 0.364 \\
-    \skelherc{}   & skeleton member    & 0.197 & 0.228 & 0.316 & 0.288 \\
-    \semcovherc{} & orientation member & 0.285 & 0.280 & 0.326 & 0.337 \\
+    \corrherc{}   & baseline           & 0.737 & 0.696 & 0.632 & 0.646 \\
+    \skelherc{}   & skeleton member    & 0.396 & 0.428 & 0.516 & 0.493 \\
+    \semcovherc{} & orientation member & 0.492 & 0.489 & 0.532 & 0.548 \\
     \bottomrule
   \end{tabular}
   \floatnote{The covariance controls keep \skelhrp{}'s clustering step and only change the covariance that recursive bisection splits on. \pcorrhrp{} keeps the sample covariance and changes the skeleton. The HERC allocators use the same dendrograms and bisection covariances as \corrhrp{}, \skelhrp{}, and \semcovhrp{}, respectively.}
 \end{table}
 
 In Section~\ref{sec:robustness}, I use HERC as an alternative hierarchical allocator baseline. I find that using it as a baseline instead of HRP reproduces the signs of both comparisons at every window: the orientation comparison
-(\semcovherc{} $-$ \skelherc{}) has a positive net Sharpe difference: $+0.088$,
-$+0.052$, $+0.010$, $+0.049$ (unadjusted bootstrap $p=0.10$, $0.38$,
-$0.90$, $0.46$), while the skeleton contrast (\skelherc{} $-$ \corrherc{}) is
-negative: $-0.258$, $-0.182$, $-0.028$, $-0.076$ ($p \geq
-0.07$).
+(\semcovherc{} $-$ \skelherc{}) has a positive net Sharpe difference: $+0.095$,
+$+0.061$, $+0.016$, $+0.055$ (unadjusted bootstrap $p=0.075$, $0.29$,
+$0.80$, $0.39$), while the skeleton contrast (\skelherc{} $-$ \corrherc{}) is
+negative: $-0.341$, $-0.268$, $-0.116$, $-0.153$ ($p=0.017$, $0.072$, $0.47$, $0.33$).
+\corrherc{} at 189 days has the highest net Sharpe of all \rsNtrials\ configurations.
 
 \subsection{Headline configurations in return terms}
 
@@ -1277,13 +1288,13 @@ turnover.
     \toprule
     Variant & Net Sharpe & Net CAGR & Max drawdown & Turnover \\
     \midrule
-    Equal weight ($1/N$) & 0.364 & 5.32\% & $-61.9$\% & 0.003 \\
-    Inverse variance     & 0.388 & 5.21\% & $-51.0$\% & 0.027 \\
-    \corrhrp{}       & 0.427 & 5.77\% & $-49.7$\% & 0.128 \\
-    \skelhrp{}  & 0.399 & 5.37\% & $-50.2$\% & 0.118 \\
-    \undirhrp{}   & 0.401 & 5.39\% & $-51.1$\% & 0.145 \\
-    \semcovhrp{}   & 0.410 & 5.60\% & $-50.0$\% & 0.110 \\
-    \toposemcovhrp{} & 0.406 & 5.52\% & $-50.6$\% & 0.140 \\
+    Equal weight ($1/N$) & 0.642 & 11.18\% & $-51.6$\% & 0.003 \\
+    Inverse variance     & 0.611 & 9.19\% & $-43.4$\% & 0.027 \\
+    \corrhrp{}       & 0.654 & 9.75\% & $-41.9$\% & 0.128 \\
+    \skelhrp{}  & 0.625 & 9.38\% & $-42.6$\% & 0.118 \\
+    \undirhrp{}   & 0.625 & 9.34\% & $-43.6$\% & 0.145 \\
+    \semcovhrp{}   & 0.631 & 9.57\% & $-42.6$\% & 0.110 \\
+    \toposemcovhrp{} & 0.628 & 9.48\% & $-43.2$\% & 0.140 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1304,9 +1315,9 @@ allocator in the final column.
     \toprule
     Allocator & $\tau=0$ & $\tau=0.01$ & $\tau=0.05$ & $\tau=0.10$ \\
     \midrule
-    \skelhrp{} (skeleton) & 0.399 & 0.399 & 0.386 & 0.395 \\
-    \topohrp{}            & 0.399 & 0.399 & 0.403 & 0.402 \\
-    \structrp{}           & 0.397 & 0.397 & 0.401 & 0.407 \\
+    \skelhrp{} (skeleton) & 0.625 & 0.625 & 0.612 & 0.622 \\
+    \topohrp{}            & 0.627 & 0.627 & 0.631 & 0.629 \\
+    \structrp{}           & 0.647 & 0.647 & 0.650 & 0.654 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1319,12 +1330,12 @@ allocator in the final column.
     \toprule
     Allocator (window) & 0\,bps & 5\,bps & 10\,bps & 20\,bps & turnover \\
     \midrule
-    \skelhrp{} (252)  & 0.403 & 0.399 & 0.394 & 0.386 & 0.118 \\
-    \semcovhrp{} (252)  & 0.414 & 0.410 & 0.406 & 0.398 & 0.110 \\
-    \toposemcovhrp{} (252) & 0.411 & 0.406 & 0.401 & 0.391 & 0.140 \\
-    \skelhrp{} (504)  & 0.379 & 0.375 & 0.371 & 0.364 & 0.107 \\
-    \semcovhrp{} (504)  & 0.399 & 0.396 & 0.393 & 0.386 & 0.089 \\
-    \toposemcovhrp{} (504) & 0.403 & 0.399 & 0.395 & 0.386 & 0.120 \\
+    \skelhrp{} (252)  & 0.629 & 0.625 & 0.621 & 0.612 & 0.118 \\
+    \semcovhrp{} (252)  & 0.635 & 0.631 & 0.627 & 0.619 & 0.110 \\
+    \toposemcovhrp{} (252) & 0.633 & 0.628 & 0.623 & 0.613 & 0.140 \\
+    \skelhrp{} (504)  & 0.612 & 0.609 & 0.605 & 0.597 & 0.107 \\
+    \semcovhrp{} (504)  & 0.627 & 0.624 & 0.621 & 0.615 & 0.089 \\
+    \toposemcovhrp{} (504) & 0.632 & 0.627 & 0.623 & 0.614 & 0.120 \\
     \bottomrule
   \end{tabular}
   \floatnote{Turnover denotes the mean fraction of the portfolio traded per rebalance.}
@@ -1358,10 +1369,10 @@ in all regimes except the bottom VIX quintile, the alternative allocators exhibi
     \toprule
     Variant & All & NBER rec. & NBER exp. & High-vol & Low-vol \\
     \midrule
-    \corrhrp{}     & 0.427 & $-0.567$ & 0.786 & $-1.316$ & 5.746 \\
-    \skelhrp{} (skeleton)     & 0.399 & $-0.591$ & 0.756 & $-1.326$ & 5.789 \\
-    \semcovhrp{}                & 0.410 & $-0.590$ & 0.763 & $-1.351$ & 5.887 \\
-    \toposemcovhrp{}               & 0.406 & $-0.606$ & 0.762 & $-1.361$ & 5.876 \\
+    \corrhrp{}     & 0.654 & $-0.201$ & 1.005 & $-1.004$ & 5.985 \\
+    \skelhrp{} (skeleton)     & 0.625 & $-0.229$ & 0.975 & $-1.016$ & 6.019 \\
+    \semcovhrp{}                & 0.631 & $-0.238$ & 0.976 & $-1.048$ & 6.112 \\
+    \toposemcovhrp{}               & 0.628 & $-0.252$ & 0.975 & $-1.064$ & 6.103 \\
     \bottomrule
   \end{tabular}
   \floatnote{Conditional Sharpe levels are mechanically inflated in calm regimes, so only within-column comparisons are meaningful.}
@@ -1378,15 +1389,16 @@ variant that selected drivers based on their total influence on
 assets within the discovered causal DAG, and a variant that added in a feedback loop to adjust the drivers' scores based on each month's excess Sharpe ratios.
 I evaluated these over 252- and 504-day windows, and conducted a robustness check over different feedback parameter values and numbers of drivers. These different configurations account for \rsNtrialsPhaseI\ of the \rsNtrials\ total configurations that the Deflated Sharpe ratio corrects for.
 
-I found no detectable improvement from the causal graph.
-At the 252-day window with 17 drivers, causal selection outperforms standard HSP
-by $+0.010$ net Sharpe ($p=0.27$), but at other
-driver counts, the sign reverses ($-0.015$, $-0.016$ and $-0.010$ at $K=10$, $20$ and
-$25$). In any case, none of the differences is significant ($p=0.10$--$0.77$).
-Running the same configuration with \rsSeedN\ different network seeds gives a range of net Sharpe ratios: $[\rsSeedMin, \rsSeedMax]$,
-with a median of $\rsSeedMedian$ (Figure~\ref{fig:seed}). 
-The seed range ($\rsSeedRange$) itself is therefore more than double the $+0.010$ performance gain from using the DAG in place of the correlation-based selection. 
-In addition, standard HRP (\corrhrp{}) outperforms HSP at the same window ($\rsCorrSharpe$ against $0.371$).
+My implementation follows HSP's structure but not every detail of the published method. Among other differences, it fits one network with a separate output for each asset rather than one network per stock, and draws on 33 exogenous drivers rather than a large candidate pool. Its clustering step follows the published algorithm \cite[Algorithm~1]{rodriguez2023hsp}: it projects the matrix of distances between the assets' sensitivity vectors onto the nearest positive-definite matrix, and applies single linkage to the rows of the projected matrix. The first version of this paper omitted this step (Section~\ref{sec:caveats}).
+
+I found no detectable improvement from the causal graph at the 252-day window.
+At that window with 17 drivers, causal selection outperforms standard HSP
+by $+0.011$ net Sharpe ($p=0.235$). At the other driver counts the difference is $+0.012$, $-0.0001$, $+0.003$ and $+0.007$ ($K=10$, $14$, $20$ and $25$), and none of the differences is significant ($p=0.21$--$0.995$).
+At the 504-day window, causal selection is ahead at every driver count, by $+0.011$ to $+0.023$, and three of the five differences reach $p<0.05$ before any correction for the search ($K=10$, $20$ and $25$). The causal variant's net Sharpe is $0.621$ or $0.622$ at every $K$ at this window, so the variation across $K$ comes from standard HSP.
+Running the 252-day configuration with 17 drivers under \rsSeedN\ different network seeds gives a range of net Sharpe ratios: $[\rsSeedMin, \rsSeedMax]$,
+with a median of $\rsSeedMedian$ (Figure~\ref{fig:seed}).
+The seed range ($\rsSeedRange$) itself is therefore nearly double the $+0.011$ performance gain from using the DAG in place of the correlation-based selection, and of the same order as the gains at 504 days.
+In addition, standard HRP (\corrhrp{}) outperforms my implementation of HSP at both windows ($\rsCorrSharpe$ against $0.605$ at 252 days, and $\rsCorrSharpeWfive$ against $0.611$ at 504 days).
 
 \begin{figure}[tbp]
   \centering
@@ -1438,7 +1450,10 @@ international equity, I use the VIX level and the EFA, EEM, EWJ, EWG, and EWU lo
   \item Allocators
   \begin{itemize}
     \item Single-linkage where clustering is used. The clustering
-      distance is passed to linkage with no projection.
+      distance is passed to linkage with no projection, except in HSP
+      (Appendix~\ref{app:hsp}), which follows the published step: the
+      distance matrix is projected onto the nearest positive-definite
+      matrix, and linkage is applied to the rows of that matrix.
     \item $\Sigma_{\mathrm{SEM}}$: diagonal shock variances from fit-window
       residuals, nearest-PSD projection and ridge coefficient
       $10^{-6}\operatorname{tr}(\Sigma)/N$.
@@ -1447,6 +1462,7 @@ international equity, I use the VIX level and the EFA, EEM, EWJ, EWG, and EWU lo
   \item Protocol
   \begin{itemize}
     \item The transaction cost is set as 5\,bps one-way (swept $\{0,5,10,20\}$).
+    \item Returns: daily log returns for estimation; simple returns ($e^{r}-1$) for compounding the portfolio's value.
     \item Windows: 189/252/378/504 trading days.
     \item Time between each rebalance: 21 trading days.
     \item 215 rebalances (2007-01--2024-11) at each of the 4 estimation windows. At the 378-day window and the 504-day window, the first 6 and 12 rebalances, respectively, use equal weighting of assets as there is not enough data to allow for hierarchical allocation.
@@ -1462,8 +1478,8 @@ The code for this study is at\\
 \url{https://github.com/j-muthu/portfolio-optimisation-causal-networks}.\\
 The code allows for the reproduction of all
 the allocator results in Section~\ref{chap:evaluation}, given WRDS/CRSP access.
-Note that the first-phase results on HSP (see Appendix~\ref{app:hsp}) are not
-bit-reproducible due to randomness in the initialisation of the neural networks. However, I discuss a seed audit in that appendix to quantify the spread of those results.
+Note that the first-phase results on HSP (see Appendix~\ref{app:hsp}) use fixed seeds, and refitting the standard-HSP networks from scratch reproduces them exactly. The seed audit in that appendix quantifies how much the causal variant's results depend on the choice of seed.
+The code and results of the first version of this paper, before the corrections of Section~\ref{sec:caveats}, are kept on the repository's \texttt{arxiv-v1} branch.
 
 The asset price data is from CRSP via WRDS, which requires a licence and a
 WRDS credential. I downloaded the macro drivers from FRED and Yahoo Finance, and the 99-asset ticker list is committed to the repository as \path{scripts/phase_i_universe.txt}.
@@ -1520,15 +1536,15 @@ To run the full reproduction end-to-end, \path{reproduction.py}, located at the 
     \toprule
     Graph & \shortstack{Window\\(days)} & \skelhrp{} & \undirhrp{} & \semcovhrp{} & \topohrp{} & \toposemcovhrp{} & \structrp{} & \coanchrp{} \\
     \midrule
-    DYNOTEARS & 189 & 0.392 & 0.389 & 0.407 & 0.392 & 0.408 & 0.400 & 0.410 \\
-    DYNOTEARS & 252 & 0.399 & 0.401 & 0.410 & 0.399 & 0.406 & 0.397 & 0.396 \\
-    DYNOTEARS & 378 & 0.404 & 0.412 & 0.413 & 0.405 & 0.419 & 0.400 & 0.403 \\
-    DYNOTEARS & 504 & 0.375 & 0.394 & 0.396 & 0.382 & 0.399 & 0.387 & 0.390 \\
-    VARLiNGAM & 189 & 0.376 & 0.387 & 0.340 & 0.387 & 0.394 & 0.400 & 0.398 \\
-    VARLiNGAM & 252 & 0.394 & 0.392 & 0.385 & 0.388 & 0.386 & 0.392 & 0.418 \\
-    VARLiNGAM & 378 & 0.399 & 0.400 & 0.410 & 0.398 & 0.399 & 0.394 & 0.419 \\
-    VARLiNGAM & 504 & 0.364 & 0.377 & 0.371 & 0.372 & 0.375 & 0.375 & 0.394 \\
-    ridge-Granger   & 252 & 0.386 & --- & 0.352 & 0.393 & --- & 0.350 & --- \\
+    DYNOTEARS & 189 & 0.617 & 0.612 & 0.628 & 0.615 & 0.625 & 0.649 & 0.632 \\
+    DYNOTEARS & 252 & 0.625 & 0.625 & 0.631 & 0.627 & 0.628 & 0.647 & 0.624 \\
+    DYNOTEARS & 378 & 0.635 & 0.641 & 0.640 & 0.638 & 0.646 & 0.654 & 0.633 \\
+    DYNOTEARS & 504 & 0.609 & 0.629 & 0.624 & 0.616 & 0.627 & 0.642 & 0.622 \\
+    VARLiNGAM & 189 & 0.602 & 0.613 & 0.571 & 0.611 & 0.616 & 0.657 & 0.620 \\
+    VARLiNGAM & 252 & 0.620 & 0.619 & 0.610 & 0.613 & 0.609 & 0.652 & 0.645 \\
+    VARLiNGAM & 378 & 0.626 & 0.630 & 0.637 & 0.625 & 0.626 & 0.658 & 0.649 \\
+    VARLiNGAM & 504 & 0.595 & 0.612 & 0.600 & 0.607 & 0.609 & 0.638 & 0.630 \\
+    ridge-Granger   & 252 & 0.611 & --- & 0.564 & 0.620 & --- & 0.591 & --- \\
     \bottomrule
   \end{tabular}
   \floatnote{The graph-blind \corrhrp{} baseline has a net annualised Sharpe of $\rsCorrSharpeWone$, $\rsCorrSharpe$, $\rsCorrSharpeWthree$ and $\rsCorrSharpeWfive$ at the 189-, 252-, 378- and 504-day windows, respectively. ``---'': ridge-Granger was not used as an input to this allocator.}

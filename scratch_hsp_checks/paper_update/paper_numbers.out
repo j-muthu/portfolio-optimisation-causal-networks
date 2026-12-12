@@ -1,0 +1,46 @@
+loaded 146 configurations over 4515 days
+{'window': 189, 'set': 'full', 'family_i_p': 0.036, 'family_ii_p': 0.006}
+{'window': 189, 'set': 'full_minus_D3', 'family_i_p': 0.693, 'family_ii_p': 0.448}
+{'window': 189, 'set': 'full_minus_D4', 'family_i_p': 0.036, 'family_ii_p': 0.006}
+{'window': 189, 'set': 'narrowed', 'family_i_p': 0.665, 'family_ii_p': 0.398}
+{'window': 252, 'set': 'full', 'family_i_p': 0.082, 'family_ii_p': 0.015}
+{'window': 252, 'set': 'full_minus_D3', 'family_i_p': 0.924, 'family_ii_p': 0.521}
+{'window': 252, 'set': 'full_minus_D4', 'family_i_p': 0.082, 'family_ii_p': 0.015}
+{'window': 252, 'set': 'narrowed', 'family_i_p': 0.896, 'family_ii_p': 0.444}
+{'window': 378, 'set': 'full', 'family_i_p': 0.026, 'family_ii_p': 0.018}
+{'window': 378, 'set': 'full_minus_D3', 'family_i_p': 0.308, 'family_ii_p': 0.288}
+{'window': 378, 'set': 'full_minus_D4', 'family_i_p': 0.026, 'family_ii_p': 0.018}
+{'window': 378, 'set': 'narrowed', 'family_i_p': 0.282, 'family_ii_p': 0.215}
+{'window': 504, 'set': 'full', 'family_i_p': 0.025, 'family_ii_p': 0.015}
+{'window': 504, 'set': 'full_minus_D3', 'family_i_p': 0.277, 'family_ii_p': 0.203}
+{'window': 504, 'set': 'full_minus_D4', 'family_i_p': 0.025, 'family_ii_p': 0.015}
+{'window': 504, 'set': 'narrowed', 'family_i_p': 0.257, 'family_ii_p': 0.142}
+{'window': 'pooled', 'set': 'full', 'family_i_p': 0.092, 'family_ii_p': 0.018}
+{'window': 'pooled', 'set': 'full_minus_D3', 'family_i_p': 0.744, 'family_ii_p': 0.319}
+{'window': 'pooled', 'set': 'full_minus_D4', 'family_i_p': 0.091, 'family_ii_p': 0.018}
+{'window': 'pooled', 'set': 'narrowed', 'family_i_p': 0.706, 'family_ii_p': 0.278}
+           config  ann_mean  ann_vol  sharpe
+0   CORR-HRP_w252    0.1063   0.1625  0.6543
+1    V0prime_w252    0.1034   0.1655  0.6249
+2    DYNO-D0_w252    0.1034   0.1655  0.6249
+3   DYNO-D0s_w252    0.1030   0.1648  0.6248
+4    DYNO-D1_w252    0.1055   0.1672  0.6310
+5    DYNO-D2_w252    0.1031   0.1645  0.6269
+6   DYNO-D2s_w252    0.1045   0.1665  0.6277
+7    DYNO-D3_w252    0.1145   0.1769  0.6471
+8    DYNO-D4_w252    0.1030   0.1650  0.6244
+9    VARL-D0_w252    0.1026   0.1655  0.6203
+10  VARL-D0s_w252    0.1020   0.1648  0.6192
+11   VARL-D1_w252    0.1027   0.1683  0.6100
+12   VARL-D2_w252    0.1012   0.1651  0.6129
+13  VARL-D2s_w252    0.1022   0.1678  0.6094
+14   VARL-D3_w252    0.1154   0.1770  0.6522
+15   VARL-D4_w252    0.1056   0.1636  0.6454
+{'contrast': 'GRANGER-DYNO@D1', 'method': 'granger', 'window': 252, 'delta_sharpe': -0.06732563050081564, 'ci_lower': -0.1440041222256839, 'ci_upper': 0.0064806792709405075, 'p_value': 0.0762}
+  allocator  window   cost0   cost5  cost10  cost20
+0        D0     252  0.6292  0.6249  0.6206  0.6120
+1        D0     504  0.6124  0.6085  0.6047  0.5970
+2        D1     252  0.6349  0.6310  0.6270  0.6191
+3        D1     504  0.6275  0.6243  0.6211  0.6148
+4       D2s     252  0.6327  0.6277  0.6226  0.6125
+5       D2s     504  0.6315  0.6273  0.6230  0.6145
