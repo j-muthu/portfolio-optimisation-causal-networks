@@ -70,6 +70,14 @@ def f1_heatmap(matrix: pd.DataFrame) -> None:
     axes = np.atleast_1d(axes).ravel()
     for ax in axes[len(ws):]:
         ax.set_visible(False)
+    # Fit the colour scale to the Sharpe ratios on show and the baselines in the
+    # panel titles, rounded outwards to 0.01, so it follows the results rather
+    # than a fixed range.
+    shown = m[m.allocator.isin(ALLOC_ORDER) & m.window.isin(ws)].sharpe
+    baselines = matrix[(matrix.method == "phase_i") & (matrix.allocator == "CORR-HRP")
+                       & matrix.window.isin(ws)].sharpe
+    vmin = np.floor(min(shown.min(), baselines.min()) * 100) / 100
+    vmax = np.ceil(max(shown.max(), baselines.max()) * 100) / 100
     nrows_by_ax: dict = {}
     for ax, w in zip(axes, ws):
         sub = m[m.window == w].pivot(index="method", columns="allocator", values="sharpe")
@@ -80,7 +88,7 @@ def f1_heatmap(matrix: pd.DataFrame) -> None:
         sub = sub.loc[rows]
         nrows_by_ax[ax] = len(rows)
         vals = sub.to_numpy(dtype=float)
-        im = ax.imshow(vals, cmap="RdYlGn", vmin=0.35, vmax=0.42, aspect="auto")
+        im = ax.imshow(vals, cmap="RdYlGn", vmin=vmin, vmax=vmax, aspect="auto")
         ax.set_xticks(range(len(ALLOC_ORDER)), [DISPLAY[a] for a in ALLOC_ORDER],
                       fontsize=8, rotation=20, ha="right")
         ax.set_yticks(range(len(rows)), [METHOD_LABEL[x] for x in rows])
