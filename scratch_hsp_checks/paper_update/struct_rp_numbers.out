@@ -1,0 +1,56 @@
+
+d3_vs_corr
+contrast    method  window  delta_sharpe  ci_lower  ci_upper  p_value
+ D3-CORR dynotears     189        0.0121   -0.0481    0.0722   0.7020
+ D3-CORR dynotears     252       -0.0072   -0.0639    0.0486   0.7946
+ D3-CORR dynotears     378        0.0147   -0.0427    0.0698   0.6174
+ D3-CORR dynotears     504        0.0244   -0.0297    0.0781   0.3752
+ D3-CORR varlingam     189        0.0209   -0.0411    0.0879   0.5106
+ D3-CORR varlingam     252       -0.0021   -0.0600    0.0559   0.9448
+ D3-CORR varlingam     378        0.0188   -0.0383    0.0760   0.5200
+ D3-CORR varlingam     504        0.0201   -0.0379    0.0773   0.4872
+
+d3_vs_dyno_d0
+  contrast    method  window  delta_sharpe  ci_lower  ci_upper  p_value
+D3-DYNO_D0 dynotears     189        0.0312   -0.0228    0.0859   0.2590
+D3-DYNO_D0 dynotears     252        0.0222   -0.0288    0.0763   0.4058
+D3-DYNO_D0 dynotears     378        0.0192   -0.0340    0.0708   0.4836
+D3-DYNO_D0 dynotears     504        0.0336   -0.0154    0.0821   0.1796
+D3-DYNO_D0 varlingam     189        0.0400   -0.0172    0.0993   0.1714
+D3-DYNO_D0 varlingam     252        0.0273   -0.0251    0.0822   0.3092
+D3-DYNO_D0 varlingam     378        0.0234   -0.0311    0.0758   0.3920
+D3-DYNO_D0 varlingam     504        0.0293   -0.0225    0.0816   0.2686
+
+levels
+      config  window  ann_mean  ann_vol  sharpe
+    CORR-HRP     189    0.1034   0.1624  0.6366
+dynotears-D0     189    0.1017   0.1647  0.6175
+dynotears-D3     189    0.1152   0.1775  0.6486
+varlingam-D3     189    0.1164   0.1770  0.6575
+    CORR-HRP     252    0.1063   0.1625  0.6543
+dynotears-D0     252    0.1034   0.1655  0.6249
+dynotears-D3     252    0.1145   0.1769  0.6471
+varlingam-D3     252    0.1154   0.1770  0.6522
+    CORR-HRP     378    0.1053   0.1647  0.6393
+dynotears-D0     378    0.1056   0.1664  0.6347
+dynotears-D3     378    0.1164   0.1780  0.6539
+varlingam-D3     378    0.1173   0.1783  0.6581
+    CORR-HRP     504    0.1022   0.1655  0.6177
+dynotears-D0     504    0.1024   0.1682  0.6085
+dynotears-D3     504    0.1143   0.1780  0.6421
+varlingam-D3     504    0.1146   0.1796  0.6379
+
+vol_share
+   method  window  excess_mean  from_vol  from_sharpe  vol_share
+dynotears     189       0.0118    0.0096       0.0021     0.8179
+varlingam     189       0.0130    0.0093       0.0037     0.7147
+dynotears     252       0.0082    0.0094      -0.0013     1.1552
+varlingam     252       0.0091    0.0095      -0.0004     1.0417
+dynotears     378       0.0111    0.0085       0.0026     0.7651
+varlingam     378       0.0120    0.0087       0.0034     0.7213
+dynotears     504       0.0121    0.0078       0.0043     0.6410
+varlingam     504       0.0123    0.0087       0.0036     0.7069
+
+vol share at the windows where family (i) rejects (189, 378, 504): 64.1% to 81.8%
+D3 against CORR-HRP: -0.007 to +0.024, min p 0.3752
+D3 against DYNOTEARS SKELETON-HRP: +0.019 to +0.040, min p 0.1714
