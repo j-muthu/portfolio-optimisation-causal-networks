@@ -32,3 +32,29 @@ folder.
 `runs/` (one bundle per configuration and clustering) and
 `weights_all_configs.parquet` (every per-rebalance weight) are left out
 because of their size; the scripts regenerate them.
+
+## Regenerating results/ with the fixed pipeline
+
+After both corrections went into the pipeline (`hsp.py`: published clustering
+by default; `closed_loop.py`: simple-return compounding), every bundle was
+regenerated with the repository's own launchers:
+
+- `regenerate.py --workers 8` reruns all 212 cells (settings from the arXiv v1
+  bundles, K = 17, discovery cache on), each through `run_cell.py`, which
+  blocks network access and reads prices from the cache only. Its yfinance and
+  curl guards were added after `scripts.regime_analysis` had once refetched
+  ^VIX from Yahoo (the cached series stopped short of the requested span); the
+  day counts in every VIX and NBER regime are identical to v1.
+- `verify_regenerated.py` checks each new bundle: configurations match v1;
+  weights match v1 (or the published-step replay for HSP cells); net values
+  match the stored-weight simple-return recomputation. All 212 agree to
+  floating-point noise except the four PCORR-HRP (D0pc) cells, which differ
+  from v1 at a minority of rebalances (15 of 215 at 252 days; Sharpe within
+  0.0004). `d0pc_check/replay_d0pc.py` shows this is
+  not the projection, and the D0pc code at commit f7227d6 gives the
+  regenerated weights too, so no committed code reproduces those v1 bundles.
+- `verify_collated.py` checks the regenerated CSVs and macros against
+  `../scratch_hsp_checks/logret/hsp_published/`: identical apart from D0pc.
+
+The arXiv v1 bundles were backed up to `~/thesis-arxiv-v1-results/` (outside
+the repository) before they were overwritten.

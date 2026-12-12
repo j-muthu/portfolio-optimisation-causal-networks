@@ -87,9 +87,10 @@ Outputs land in `results/` (CSVs and `results/figures/`) and
 
 - DYNOTEARS and VARLiNGAM fits are deterministic. The same window produces a
   bit-identical graph across processes and machines.
-- The Phase I V1/V2 path trains a small PyTorch network for sensitivities. On
-  Apple Silicon (MPS) this is not bit-reproducible even at a fixed seed. The
-  seed audit in the `checks` step quantifies the spread.
+- The Phase I V1/V2 path trains a small PyTorch network for sensitivities at a
+  fixed seed. Refits on Apple Silicon (MPS) at the same seed reproduce the
+  cached sensitivities exactly; the seed audit in the `checks` step quantifies
+  the spread across seeds.
 - The `results/*/closed_loop.pkl` bundles are gitignored because of size. Only
   the CSVs, figures and generated macros are tracked.
 
@@ -104,6 +105,23 @@ The projection is now off by default and kept behind
 `causal_hsp.py` so the original Phase I bundle can still be replayed. All
 affected cells, batteries and figures were re-run. The report's Appendix
 records what changed.
+
+### The revision after arXiv v1 (December 2026)
+
+Two corrections, and every bundle in `results/` was regenerated with them:
+
+- First-phase HSP now uses HSP's published clustering step (Algorithm 1,
+  eq. 48): `B = nearestPD(D)` (Higham 1988), then single linkage on the rows
+  of `B`. `hsp_weights_from_S(..., clustering="condensed")` keeps the arXiv v1
+  behaviour.
+- The backtest compounds simple returns. `shakedown.py` builds daily log
+  returns, and up to arXiv v1 the backtest compounded them as if they were
+  simple returns; `closed_loop.prices_from_log_returns` now converts them
+  with `exp(r) - 1` first.
+
+The arXiv v1 code and results are on the branch `arxiv-v1`. The checks
+behind both corrections are in `scratch_hsp_checks/` and
+`scratch_hsp_projection/`.
 
 ## Licence
 

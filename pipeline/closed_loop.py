@@ -68,6 +68,18 @@ class ClosedLoopResult:
         return pd.DataFrame(rows)
 
 
+def prices_from_log_returns(asset_returns: pd.DataFrame) -> pd.DataFrame:
+    """Return backtest prices from a panel of daily log returns.
+
+    shakedown.py builds the panel as log returns, so I convert each one to a
+    simple return, exp(r) - 1, before compounding. A missing return counts
+    as zero, as before. (Up to arXiv v1 the log returns were compounded as
+    if they were simple returns, which understates every portfolio's mean
+    return by about half its holdings' average variance.)
+    """
+    return (1.0 + np.expm1(asset_returns).fillna(0.0)).cumprod()
+
+
 # Closed-loop driver
 def run_closed_loop(
     joint_frame: pd.DataFrame,
@@ -262,7 +274,7 @@ def run_closed_loop(
         credit_history.append(attr)
 
     # Drive the backtest with the hook
-    prices = (1.0 + asset_returns.fillna(0.0)).cumprod()
+    prices = prices_from_log_returns(asset_returns)
     bt = run_backtest(
         rebalance_dates=rebalance_dates,
         universe_at=universe_at,

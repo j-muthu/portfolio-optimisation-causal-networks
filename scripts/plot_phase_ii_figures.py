@@ -191,7 +191,10 @@ def f4_seed(matrix: pd.DataFrame) -> None:
         ax.scatter([k + 1], [val], marker="D", s=55, color=color, zorder=3)
         ax.annotate("deterministic", (k + 1, val - 0.004), fontsize=7,
                     ha="center", color=color)
-    v0 = 0.371
+    # Standard HSP (V0) at 252 days, read from the collated matrix.
+    hsp = matrix[(matrix.method == "phase_i") & (matrix.allocator == "V0")
+                 & (matrix.window == 252)]
+    v0 = float(hsp["sharpe"].iloc[0])
     ax.axhline(v0, color=C["V0"], lw=1, ls=":")
     ax.annotate("HSP", (1.5, v0 + 0.0005), fontsize=8, color=C["V0"])
     ax.set_xticks(range(4), ["CAUSAL-HSP\n(FFNN)", "SKELETON-HRP", "SEMCOV-HRP", "TOPO-SEMCOV-HRP"], rotation=12, ha="right",
