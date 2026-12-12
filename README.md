@@ -9,9 +9,8 @@ write its figures (`paper/figures/`) and macros (`paper/_generated/`) there
 directly, `reproduction.py` compiles it, and `scripts/build_arxiv_package.sh`
 builds the arXiv upload from it (see "Building the arXiv package" below).
 
-The MSc thesis is in `msc26jm/` as submitted, with its PDF. `final_report/` is
-the thesis's working copy; its macros are the submitted ones, and no script
-writes to it any more.
+The MSc thesis is in `msc26jm/` as submitted, with its PDF. No script writes
+to it.
 
 Everything in the report is reproduced by `reproduction.py`. It runs the
 launchers in `scripts/` as subprocesses from the repository root, in order,
@@ -156,7 +155,7 @@ not cover:
   Attribution 4.0 licence (CC BY 4.0,
   https://creativecommons.org/licenses/by/4.0/), the same licence as its
   arXiv version;
-- the thesis report in `final_report/` and `msc26jm/`, which is copyright
+- the thesis report in `msc26jm/`, which is copyright
   Joshua Muthu, all rights reserved;
 - the vendored `causalnex/`, `lingam/` and `nts-notears/` trees, which keep
   their own licences (see the licence file in each);

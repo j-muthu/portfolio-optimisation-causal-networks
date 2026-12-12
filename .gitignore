@@ -24,22 +24,10 @@ results/**/utility.parquet
 # Per-run logs written by reproduction.py — regenerable
 results/reproduction_logs/
 
-# final_report: track LaTeX source + figures + generated macros, but not the
-# LaTeX build outputs.
-final_report/main.pdf
-final_report/main.aux
-final_report/main.bbl
-final_report/main.bcf
-final_report/main.blg
-final_report/main.fdb_latexmk
-final_report/main.fls
-final_report/main.log
-final_report/main.out
-final_report/main.run.xml
-final_report/main.toc
-final_report/main.lof
-final_report/main.lot
-final_report/main.synctex.gz
+# msc26jm: the thesis as submitted. Track the source and PDF, but not LaTeX
+# build outputs if it is recompiled.
+msc26jm/main.*
+!msc26jm/main.tex
 
 # paper: the arXiv version. Track the LaTeX source, figures and generated
 # macros, but not the LaTeX build outputs.
@@ -85,8 +73,10 @@ scratch_hsp_checks/**/*.pkl
 scratch_hsp_checks/**/*.parquet
 scratch_hsp_checks/runs/
 scratch_hsp_checks/logs/
-scratch_hsp_checks/logret/**/results_log/
-scratch_hsp_checks/logret/**/results_simple/
+scratch_hsp_checks/logret/**/results_log/*
+!scratch_hsp_checks/logret/**/results_log/*.csv
+scratch_hsp_checks/logret/**/results_simple/*
+!scratch_hsp_checks/logret/**/results_simple/*.csv
 scratch_hsp_checks/logret/**/.start
 scratch_hsp_projection/**/*.pkl
 scratch_hsp_projection/**/*.parquet

@@ -3,7 +3,7 @@
 Prepared for the 10-minute Q&A after the presentation on 15 September 2026.
 Panel: Dr Ce Guo and Prof. Wayne Luk (supervisors, Custom Computing group) and Prof. Stephen Weston (second marker, quant-finance practitioner).
 
-Every number below is taken from `final_report/main.tex`, `final_report/_generated/*.tex`, `results/*.csv` or the cached graph fits. Numbers marked **[computed today, not in the report]** were pulled from the cache for this document and are not in the thesis; quote them only if you are comfortable doing so.
+Every number below is taken from the thesis as submitted (`msc26jm/main.tex`, `msc26jm/_generated/*.tex`), `results/*.csv` or the cached graph fits. Numbers marked **[computed today, not in the report]** were pulled from the cache for this document and are not in the thesis; quote them only if you are comfortable doing so.
 
 ---
 
