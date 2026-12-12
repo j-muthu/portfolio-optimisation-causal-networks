@@ -2,7 +2,7 @@
 
 MSc thesis, Imperial College London, September 2026. Author: Joshua Muthu. Supervisors: Dr Ce Guo and Prof. Wayne Luk. Second marker: Prof. Stephen Weston.
 
-This document is a self-contained description of the whole project: why it was done, what prior work it builds on, how the experiment was designed, how the codebase implements it, what the results are, and what they mean. The paper is `paper/main.tex` and the submitted thesis is `msc26jm/main.tex`; the code is under `pipeline/`, `scripts/`, `tests/` and `reproduction.py`.
+This document is a self-contained description of the whole project: why it was done, what prior work it builds on, how the experiment was designed, how the codebase implements it, what the results are, and what they mean. The paper is `paper/main.tex` and the submitted thesis is `msc26jm/main.tex` on the `thesis` branch; the code is under `pipeline/`, `scripts/`, `tests/` and `reproduction.py`.
 
 ## Contents
 
@@ -194,7 +194,7 @@ Mechanism contrasts: `semcov-hrp` - `lw-hrp` (shrinkage), `semcov-hrp` - `defact
 About 19,000 lines of Python, of which roughly 7,500 are project code (`pipeline/`, `scripts/`, `tests/`, `reproduction.py`) and the rest are pruned vendored copies of three third-party libraries.
 
 ```
-thesis/
+portfolio-optimisation-causal-networks/
 ├── reproduction.py            # one-shot driver: runs every script in order, idempotent
 ├── README.md                  # setup, data, run instructions, the 2026-09-05 correction
 ├── CLAUDE.md                  # assistant instructions (gitignored)
@@ -231,7 +231,6 @@ thesis/
 ├── tests/                     # 88 pytest cases across 9 files (+ an HSP reference CLI)
 ├── results/                   # one directory per backtest cell, collated CSVs
 ├── paper/                     # the paper, the only copy of its source: main.tex, references.bib, figures/, _generated/{robust_stats,oos_stats}.tex
-├── msc26jm/                   # the MSc thesis as submitted: main.tex, references.bib, figures/, _generated/, PDF
 ├── cache/                     # gitignored: prices, shares, wrds, drivers, ffnn, discovery (2,051 fits, 532 MB)
 ├── HSP/                       # Rodríguez Domínguez reference spreadsheets (Assets_SPX, Drivers_no_SB_Sectors)
 ├── causalnex/                 # vendored causalnex 0.12.1: structure/{dynotears,structuremodel,transformers}.py

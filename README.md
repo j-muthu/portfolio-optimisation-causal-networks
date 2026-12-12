@@ -1,6 +1,7 @@
 # Causal discovery for portfolio optimisation
 
-MSc thesis code. It fits causal graphs (DYNOTEARS, VARLiNGAM, ridge-Granger)
+Code for the paper "Portfolio Optimisation with Causal Networks", which grew
+out of my MSc thesis. It fits causal graphs (DYNOTEARS, VARLiNGAM, ridge-Granger)
 over S&P 100 daily returns plus macro drivers, turns each graph into portfolio
 weights, and backtests monthly rebalances from 2007 to 2024.
 
@@ -9,8 +10,10 @@ write its figures (`paper/figures/`) and macros (`paper/_generated/`) there
 directly, `reproduction.py` compiles it, and `scripts/build_arxiv_package.sh`
 builds the arXiv upload from it (see "Building the arXiv package" below).
 
-The MSc thesis is in `msc26jm/` as submitted, with its PDF. No script writes
-to it.
+The MSc thesis as submitted (`msc26jm/`, with its PDF), its presentation
+slides (`Thesis_Presentation/`) and the presentation Q&A notes
+(`PRESENTATION_QA.md`) are on the `thesis` branch, not on `main`. The thesis
+reports the same analyses as the paper, with the first version's numbers.
 
 Everything in the report is reproduced by `reproduction.py`. It runs the
 launchers in `scripts/` as subprocesses from the repository root, in order,
@@ -129,8 +132,8 @@ The paper in `paper/` reports the corrected results, and its Section 5.6
 says what changed. The numbers it quotes that no committed CSV holds (the
 SPA rerun without STRUCT-RP, the cost sweep, the ridge-Granger SEMCOV-HRP
 contrast and STRUCT-RP against CORR-HRP) come from
-`scratch_hsp_checks/paper_update/paper_numbers.py`. The thesis keeps its
-original text and numbers.
+`scratch_hsp_checks/paper_update/paper_numbers.py`. The thesis, on the
+`thesis` branch, keeps its original text and numbers.
 
 ## Building the arXiv package
 
@@ -155,16 +158,17 @@ not cover:
   Attribution 4.0 licence (CC BY 4.0,
   https://creativecommons.org/licenses/by/4.0/), the same licence as its
   arXiv version;
-- the thesis report in `msc26jm/`, which is copyright
+- the thesis report in `msc26jm/` on the `thesis` branch, which is copyright
   Joshua Muthu, all rights reserved;
 - the vendored `causalnex/`, `lingam/` and `nts-notears/` trees, which keep
   their own licences (see the licence file in each);
-- the slides in `Thesis_Presentation/`, which are copyright Joshua Muthu, all
-  rights reserved.
+- the slides in `Thesis_Presentation/` on the `thesis` branch, which are
+  copyright Joshua Muthu, all rights reserved.
 
 The slides use Imperial College London's Beamer template, which is not
 included here because its licence restricts it to Imperial staff and
-students. To compile `Thesis_Presentation/presentation.tex`, copy the theme
+students. To compile `Thesis_Presentation/presentation.tex` (on the `thesis`
+branch), copy the theme
 files, `Fonts/` and `Images/` from
 https://github.com/ImperialCollegeLondon/imperial_latex_templates into
 `Thesis_Presentation/`.

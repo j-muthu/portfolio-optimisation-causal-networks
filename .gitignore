@@ -24,8 +24,8 @@ results/**/utility.parquet
 # Per-run logs written by reproduction.py — regenerable
 results/reproduction_logs/
 
-# msc26jm: the thesis as submitted. Track the source and PDF, but not LaTeX
-# build outputs if it is recompiled.
+# msc26jm: the thesis as submitted (on the thesis branch). Track the source
+# and PDF, but not LaTeX build outputs if it is recompiled.
 msc26jm/main.*
 !msc26jm/main.tex
 
@@ -44,7 +44,7 @@ paper/main.run.xml
 paper/main.synctex.gz
 
 # Imperial College London's Beamer template (theme, logos, fonts and demo
-# file). Its licence restricts it to Imperial staff and students, so it is
+# file), for the slides on the thesis branch. Its licence restricts it to Imperial staff and students, so it is
 # kept locally but not published. Get it from
 # https://github.com/ImperialCollegeLondon/imperial_latex_templates
 Thesis_Presentation/Fonts/
