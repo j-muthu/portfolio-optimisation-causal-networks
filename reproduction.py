@@ -38,7 +38,7 @@ from typing import Callable
 REPO = Path(__file__).resolve().parent
 RESULTS = REPO / "results"
 LOGS = RESULTS / "reproduction_logs"
-REPORT = REPO / "final_report"
+REPORT = REPO / "paper"
 
 WINDOWS = (189, 252, 378, 504)
 PHASE_I_WINDOWS = (252, 504)
@@ -290,7 +290,7 @@ def step_oos(opts: Options) -> None:
 
 def step_compile(opts: Options) -> None:
     if shutil.which("latexmk") is None:
-        say("compile: latexmk not found, skipping (run `latexmk -pdf main.tex` in final_report/)")
+        say("compile: latexmk not found, skipping (run `latexmk -pdf main.tex` in paper/)")
         return
     say("compile: latexmk -pdf main.tex")
     if opts.dry_run:

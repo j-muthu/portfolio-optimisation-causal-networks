@@ -2,8 +2,8 @@
 
 I write results/oos_slice.csv (the Sharpe per cell), results/oos_contrasts.csv
 (the contrasts I predicted in advance, with a stationary block bootstrap
-standard error for each) and the _generated/oos_stats.tex macros for the
-report's tab:oos. The standard errors are the same Politis-Romano bootstrap
+standard error for each) and the paper/_generated/oos_stats.tex macros for the
+paper's tab:oos. The standard errors are the same Politis-Romano bootstrap
 as the in-sample contrasts (21-day mean block, 10,000 resamples, seed 42),
 reported as a scale for the point estimates only; the pre-registered protocol rules
 out reading any p-value from the slice, so I emit none.
@@ -24,7 +24,7 @@ RESULTS = THESIS_ROOT / "results"
 WINDOWS = (189, 252, 378, 504)
 ALLOCS = ("CORR", "D0", "D0s", "D1", "D2", "D2s", "D0df")
 
-GEN_DIRS = (THESIS_ROOT / "final_report" / "_generated",)
+GEN_DIRS = (THESIS_ROOT / "paper" / "_generated",)
 # The window suffixes follow the robust_stats macro convention.
 WINDOW_SUFFIX = {189: "Wone", 252: "Wtwo", 378: "Wthree", 504: "Wfive"}
 MACRO_STEMS = {"skeleton (D0-CORR)": "rsOosSkel",

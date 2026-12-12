@@ -2,13 +2,16 @@
 
 MSc thesis code. It fits causal graphs (DYNOTEARS, VARLiNGAM, ridge-Granger)
 over S&P 100 daily returns plus macro drivers, turns each graph into portfolio
-weights, and backtests monthly rebalances from 2007 to 2024. The report is in
-`final_report/main.tex`.
+weights, and backtests monthly rebalances from 2007 to 2024.
 
-The paper version, as submitted to arXiv, is in `paper/`. It is a snapshot of
-that submission: `main.tex`, `references.bib`, and the figures and generated
-macros it uses, which match those in `final_report/`. `reproduction.py`
-regenerates and compiles `final_report/`, not `paper/`.
+The paper is in `paper/`, which is the only copy of its source. The scripts
+write its figures (`paper/figures/`) and macros (`paper/_generated/`) there
+directly, `reproduction.py` compiles it, and `scripts/build_arxiv_package.sh`
+builds the arXiv upload from it (see "Building the arXiv package" below).
+
+The MSc thesis is in `msc26jm/` as submitted, with its PDF. `final_report/` is
+the thesis's working copy; its macros are the submitted ones, and no script
+writes to it any more.
 
 Everything in the report is reproduced by `reproduction.py`. It runs the
 launchers in `scripts/` as subprocesses from the repository root, in order,
@@ -78,10 +81,10 @@ The steps, in order:
 | `collate` | Phase II matrix and contrasts, regimes, robust statistics |
 | `figures` | the Phase II figures |
 | `oos` | the 2025-26 out-of-sample slice (Yahoo prices, separate caches) |
-| `compile` | `latexmk -pdf main.tex` (skipped if latexmk is absent) |
+| `compile` | `latexmk -pdf main.tex` in `paper/` (skipped if latexmk is absent) |
 
-Outputs land in `results/` (CSVs and `results/figures/`) and
-`final_report/_generated/` (LaTeX macros that `main.tex` inputs).
+Outputs land in `results/` (CSVs), `paper/figures/` (the figures) and
+`paper/_generated/` (LaTeX macros that `paper/main.tex` inputs).
 
 ## Notes on reproducibility
 
@@ -122,6 +125,27 @@ Two corrections, and every bundle in `results/` was regenerated with them:
 The arXiv v1 code and results are on the branch `arxiv-v1`. The checks
 behind both corrections are in `scratch_hsp_checks/` and
 `scratch_hsp_projection/`.
+
+The paper in `paper/` reports the corrected results, and its Section 5.6
+says what changed. The numbers it quotes that no committed CSV holds (the
+SPA rerun without STRUCT-RP, the cost sweep, the ridge-Granger SEMCOV-HRP
+contrast and STRUCT-RP against CORR-HRP) come from
+`scratch_hsp_checks/paper_update/paper_numbers.py`. The thesis keeps its
+original text and numbers.
+
+## Building the arXiv package
+
+Compile the paper, then build the package:
+
+```bash
+cd paper && latexmk -pdf main.tex && cd ..
+scripts/build_arxiv_package.sh
+```
+
+This writes `build/arxiv_upload.tar.gz` (`main.tex`, `references.bib`,
+`figures/`, `_generated/`) and `build/preview.pdf`. Upload the tarball only.
+`build/` is gitignored, as is `private/`, which holds the submission notes,
+the uploaded packages and other material that is not published.
 
 ## Licence
 

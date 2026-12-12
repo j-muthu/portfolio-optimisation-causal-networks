@@ -65,3 +65,34 @@ Thesis_Presentation/LICENSE.txt
 Thesis_Presentation/README.md
 Thesis_Presentation/beamer*Imperial.sty
 Thesis_Presentation/template_presentation.tex
+
+# LaTeX build outputs in paper/ not listed above
+paper/main.toc
+paper/main.lof
+paper/main.lot
+paper/main.blg
+
+# The arXiv package and preview, built by scripts/build_arxiv_package.sh
+build/
+
+# Private material kept next to the repo but never published: arXiv
+# submission notes, uploaded packages, correspondence and review markups
+private/
+
+# Scratch checks: the large intermediates, symlink trees and run markers stay
+# local; the scripts, CSVs and reports in these folders are tracked
+scratch_hsp_checks/**/*.pkl
+scratch_hsp_checks/**/*.parquet
+scratch_hsp_checks/runs/
+scratch_hsp_checks/logs/
+scratch_hsp_checks/logret/**/results_log/
+scratch_hsp_checks/logret/**/results_simple/
+scratch_hsp_checks/logret/**/.start
+scratch_hsp_projection/**/*.pkl
+scratch_hsp_projection/**/*.parquet
+scratch_hsp_projection/runs/
+scratch_hsp_projection/results_off/*
+!scratch_hsp_projection/results_off/*.csv
+scratch_hsp_projection/results_published/*
+!scratch_hsp_projection/results_published/*.csv
+scratch_hsp_projection/.*_marker

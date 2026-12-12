@@ -2,7 +2,7 @@
 
 MSc thesis, Imperial College London, September 2026. Author: Joshua Muthu. Supervisors: Dr Ce Guo and Prof. Wayne Luk. Second marker: Prof. Stephen Weston.
 
-This document is a self-contained description of the whole project: why it was done, what prior work it builds on, how the experiment was designed, how the codebase implements it, what the results are, and what they mean. The report itself is `final_report/main.tex`; the code is under `pipeline/`, `scripts/`, `tests/` and `reproduction.py`.
+This document is a self-contained description of the whole project: why it was done, what prior work it builds on, how the experiment was designed, how the codebase implements it, what the results are, and what they mean. The paper is `paper/main.tex` and the submitted thesis is `msc26jm/main.tex`; the code is under `pipeline/`, `scripts/`, `tests/` and `reproduction.py`.
 
 ## Contents
 
@@ -229,8 +229,9 @@ thesis/
 │   ├── run_seed_audit.py
 │   └── probe_nts_notears.py
 ├── tests/                     # 88 pytest cases across 9 files (+ an HSP reference CLI)
-├── results/                   # 227 entries: one directory per backtest cell, collated CSVs, figures/
-├── final_report/              # main.tex, references.bib, figures/, _generated/{robust_stats,oos_stats}.tex
+├── results/                   # one directory per backtest cell, collated CSVs
+├── paper/                     # the paper, the only copy of its source: main.tex, references.bib, figures/, _generated/{robust_stats,oos_stats}.tex
+├── msc26jm/, final_report/    # the MSc thesis as submitted (with PDF) and its frozen working copy
 ├── cache/                     # gitignored: prices, shares, wrds, drivers, ffnn, discovery (2,051 fits, 532 MB)
 ├── HSP/                       # Rodríguez Domínguez reference spreadsheets (Assets_SPX, Drivers_no_SB_Sectors)
 ├── causalnex/                 # vendored causalnex 0.12.1: structure/{dynotears,structuremodel,transformers}.py
@@ -383,7 +384,7 @@ The vendored DirectLiNGAM uses the pairwise likelihood-ratio measure (`pwling`) 
 
 **Cell launchers.** `run_phase_i.py --variant {V0,V0prime,V1,V2} --window --discovery-method --k --alpha --gamma --transaction-cost-bps --tag-suffix --discovery-cache`. `run_phase_ii.py --method {dynotears,varlingam,granger} --allocator --window --tau --transaction-cost-bps --granger-lambda --tag-suffix`, always with the discovery cache on and `selection_method="asset_only"`. `run_oos_slice.py --allocator --window` redirects the price and driver caches to `cache/prices_oos` and `cache/drivers_oos`, stubs out WRDS, and backtests 2025-01-02 to 2026-08-14 with data from 2022-07-01 so the 504-day lookback is burned in.
 
-**Collation.** `collate_phase_ii.py` writes `results/phase_ii_matrix.csv` (Sharpe, CAGR, max drawdown, mean turnover, final NAV per cell) and `results/phase_ii_contrasts.csv` (the pre-specified contrast families with 10,000-resample bootstrap CIs and p-values, seed 42): `{D0s, D1, D2, D2s, D3, D4} − D0`, `D0 − V0`, the decomposition `D0 − CORR`, `D1 − CORR`, `D2s − CORR`, `best(D*) − V1`, Granger versus DYNOTEARS, the mechanism controls, and the HERC pair. Controls and naive anchors are kept out of the `best(D*)` search. `collate_oos.py` writes the OOS Sharpe table, the five OOS contrasts with bootstrap standard errors and no p-values (by the pre-committed protocol), and `final_report/_generated/oos_stats.tex`. `collate_j4.py` writes the K-sweep and α/γ tables.
+**Collation.** `collate_phase_ii.py` writes `results/phase_ii_matrix.csv` (Sharpe, CAGR, max drawdown, mean turnover, final NAV per cell) and `results/phase_ii_contrasts.csv` (the pre-specified contrast families with 10,000-resample bootstrap CIs and p-values, seed 42): `{D0s, D1, D2, D2s, D3, D4} − D0`, `D0 − V0`, the decomposition `D0 − CORR`, `D1 − CORR`, `D2s − CORR`, `best(D*) − V1`, Granger versus DYNOTEARS, the mechanism controls, and the HERC pair. Controls and naive anchors are kept out of the `best(D*)` search. `collate_oos.py` writes the OOS Sharpe table, the five OOS contrasts with bootstrap standard errors and no p-values (by the pre-committed protocol), and `paper/_generated/oos_stats.tex`. `collate_j4.py` writes the K-sweep and α/γ tables.
 
 **`robust_stats.py`.** The trial universe is 41 Phase I configurations by default and 146 with `--phase-ii`, which is the mode that owns the report macros. It computes annualised Sharpe, PSR against zero and against the published-HSP baseline, and DSR deflated against all trial Sharpes; deduplicates byte-identical return series (V2 equals V1, D0 equals V0') before SPA and MCS because duplicates give the studentised MCS zero differential variance; runs White's Reality Check and Hansen's SPA via `arch.bootstrap.SPA` (block 21, 10,000 reps, seed 42) and the 90% MCS; runs every family test twice, once on the pre-registered family and once on the narrowed one; adds a pooled SPA over the union of all four windows; and emits the full-sample Sharpe SE (Lo 2002), the contrast SEs and minimum detectable effects, and the closed-loop reward signal-to-noise. Output is `final_report/_generated/robust_stats.tex`.
 

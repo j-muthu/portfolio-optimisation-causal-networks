@@ -1,7 +1,7 @@
 """Phase II figure set for the direction-aware allocator results.
 
 I regenerate every figure from committed files so that the figures always
-match the collated CSVs. They are saved to results/figures/. The window sets come
+match the collated CSVs. They are saved to paper/figures/. The window sets come
 from the matrix CSV, so the same code draws 2-window and 4-window grids.
 
 Run order: collate_phase_ii, regime_analysis, then this script.
@@ -21,7 +21,7 @@ import pandas as pd
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 RESULTS = REPO / "results"
-FIG = RESULTS / "figures"
+FIG = REPO / "paper" / "figures"
 
 # Okabe-Ito palette.
 C = {
@@ -43,7 +43,7 @@ ALLOC_ORDER = ["D0", "D0s", "D1", "D2", "D2s"]
 
 # Display names for the report, in capitals to match the small-caps macros.
 # The CSV tags stay D0, D0s, D1, D2 and D2s.
-# These match the \corrhrp, \skelhrp, ... macros in final_report/main.tex,
+# These match the \corrhrp, \skelhrp, ... macros in paper/main.tex,
 # so keep the two in step.
 DISPLAY = {"D0": "SKELETON-HRP", "D0s": "UNDIRECTED-HRP", "D1": "SEMCOV-HRP",
            "D2": "TOPO-HRP", "D2s": "TOPO-SEMCOV-HRP", "CORR-HRP": "CORRELATION-HRP",

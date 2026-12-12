@@ -4,8 +4,8 @@ I compute PSR and DSR, White's Reality Check, Hansen's SPA test, the Model
 Confidence Set and the signal-to-noise ratio of the closed-loop reward over
 every evaluated configuration. This reads the gitignored
 results/<tag>/closed_loop.pkl bundles, so it must run locally. It writes
-results/robust_stats.csv and the _generated/robust_stats.tex macros for the
-report.
+results/robust_stats.csv and the paper/_generated/robust_stats.tex macros for
+the paper.
 
 Run:  python -m scripts.robust_stats
 """
@@ -30,7 +30,7 @@ log = logging.getLogger("robust_stats")
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 RESULTS = REPO / "results"
-GEN = REPO / "final_report" / "_generated"
+GEN = REPO / "paper" / "_generated"
 
 # The set of trials that the DSR deflates against. Missing bundles are
 # skipped and logged, so this runs on whatever subset is present. The full
